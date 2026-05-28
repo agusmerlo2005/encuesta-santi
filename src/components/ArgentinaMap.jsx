@@ -1,9 +1,5 @@
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
 import { REGIONS } from "../data/regions";
-
-// Mapa estilizado de Argentina. Los paths son simplificaciones intencionales
-// — la silueta es reconocible pero no busca exactitud geográfica.
-// Cada región es un path independiente para poder pintar/hover por separado.
 
 const REGION_PATHS = {
   noa: "M 78 24 L 122 22 L 128 50 L 130 88 L 108 92 L 86 90 L 78 64 Z",
@@ -47,7 +43,7 @@ export default function ArgentinaMap({ activeRegionId, onSelect }) {
       </defs>
 
       {/* Tierra del Fuego suelta */}
-      <motion.path
+      <path
         d="M 96 418 L 116 422 L 122 432 L 110 436 L 96 432 Z"
         fill={FILLS.base}
         stroke={FILLS.stroke}
@@ -58,7 +54,7 @@ export default function ArgentinaMap({ activeRegionId, onSelect }) {
         const isActive = activeRegionId === r.id;
         return (
           <g key={r.id} style={{ cursor: "pointer" }} onClick={() => onSelect(r)}>
-            <motion.path
+            <m.path
               d={REGION_PATHS[r.id]}
               initial={false}
               animate={{
@@ -66,7 +62,7 @@ export default function ArgentinaMap({ activeRegionId, onSelect }) {
                 filter: isActive ? "url(#glow)" : "none",
               }}
               whileHover={{ fill: FILLS.hover }}
-              transition={{ duration: 0.25 }}
+              transition={{ duration: 0.22 }}
               stroke={FILLS.stroke}
               strokeWidth="1.2"
             />

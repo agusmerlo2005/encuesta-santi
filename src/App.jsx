@@ -1,4 +1,4 @@
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, m } from "framer-motion";
 import { SurveyProvider, useSurvey } from "./context/SurveyContext";
 import Landing from "./components/Landing";
 import Step1Profile from "./components/Step1Profile";
@@ -9,17 +9,17 @@ function StepRouter() {
 
   return (
     <AnimatePresence mode="wait">
-      <motion.div
+      <m.div
         key={step}
-        initial={{ opacity: 0, y: 24 }}
+        initial={{ opacity: 0, y: 18 }}
         animate={{ opacity: 1, y: 0 }}
-        exit={{ opacity: 0, y: -16 }}
-        transition={{ duration: 0.45, ease: [0.2, 0.8, 0.2, 1] }}
+        exit={{ opacity: 0, y: -12 }}
+        transition={{ duration: 0.4, ease: [0.2, 0.8, 0.2, 1] }}
       >
         {step === 0 && <Landing />}
         {step === 1 && <Step1Profile />}
         {step >= 2 && <PlaceholderStep step={step} />}
-      </motion.div>
+      </m.div>
     </AnimatePresence>
   );
 }
@@ -29,7 +29,7 @@ function PlaceholderStep({ step }) {
   return (
     <div className="min-h-screen grid place-items-center px-6 text-center">
       <div className="card p-10 max-w-md">
-        <div className="text-[11px] uppercase tracking-[0.18em] text-[var(--color-leaf-2)]">
+        <div className="text-[11px] uppercase tracking-[0.18em] text-[var(--color-leaf-2)] font-mono-num">
           Paso {step}
         </div>
         <h2 className="text-2xl font-bold mt-2">Próxima entrega</h2>
