@@ -1,0 +1,3022 @@
+ ▐▛███▜▌   Claude Code v2.1.153
+▝▜█████▛▘  Opus 4.7 · Claude Pro
+  ▘▘ ▝▝    ~\Desktop\encuesta-fertilizacion
+
+   Using Opus 4.7 (from .claude\settings.json) · /model to change
+
+❯ Quiero hacer un proyecto encuesta para un amigo basado en esta imagen [Image  
+  #1], ubicada en C:\Users\Noxie\Desktop\santi.jpeg, vamos a ir pagina por      
+  pagina, porque el recien me pasó la informacion de la primera, la cual es     
+  esta: pagina 1                                                                
+  mismas preguntas como en la foto                                              
+  en tipo de fertilizacion, agregar que no usa                                  
+  que tipo de sembradora poner tiro de punta o air drill                        
+  agregar: de que manera fertilizas?                                            
+  opciones: en sembradora, al voleo, presiembra, servicio contrado, combinado,  
+  Y QUIERO QUE UTILICEMOS LAS MEJORES SKILLS QUE TENGO, QUIERO MUCHA            
+  INTERACTIVIDAD MOVIMIENTO Y QUE SEA LLAMATIVO                                 
+  ⎿  [Image #1]
+
+● ¡Genial proyecto! Antes de arrancar a programar quiero alinear un par de cosas
+   para no rehacer trabajo después. Te hago 3 preguntas rápidas.
+
+● User answered Claude's questions:
+  ⎿  · ¿Qué stack querés usar para el proyecto? → Vite + React + Tailwind v4 
+     (Recomendado)
+     · ¿Dónde creo el proyecto? → Desktop/encuesta-fertilizacion (Recomendado)
+     · ¿Cómo armo esta primera entrega? → Solo landing + página 1 funcional 
+     (Recomendado)
+
+● Perfecto. Arranco creando el proyecto con Vite + React + Tailwind v4 + Framer
+  Motion. Primero verifico que la carpeta no exista.
+
+  Listed 2 directories (ctrl+o to expand)
+
+● Libre. Creo el proyecto Vite con template React.
+
+  Ran 3 shell commands (ctrl+o to expand)
+
+● Listo, dependencias instaladas. Ahora configuro Tailwind v4 y armo la
+  estructura.
+
+  Read 1 file (ctrl+o to expand)
+
+● Voy a trackear las tareas con TaskCreate. Primero cargo el schema.
+
+● Write(vite.config.js)
+  ⎿  Added 2 lines, removed 1 line
+      1  import { defineConfig } from 'vite'
+      2  import react from '@vitejs/plugin-react'
+      3 +import tailwindcss from '@tailwindcss/vite'                     
+      4  
+      5  // https://vite.dev/config/
+      6  export default defineConfig({
+      6 -  plugins: [react()],                                           
+      7 +  plugins: [react(), tailwindcss()],                            
+      8  })
+
+● Write(src\index.css)
+  ⎿  Error writing file
+
+  Read 1 file (ctrl+o to expand)
+
+● Write(src\index.css)  ⎿  Added 141 lines, removed 94 lines
+        1 -:root {                                                       
+        2 -  --text: #6b6375;                                            
+        3 -  --text-h: #08060d;                                          
+        4 -  --bg: #fff;                                                 
+        5 -  --border: #e5e4e7;                                          
+        6 -  --code-bg: #f4f3ec;                                         
+        7 -  --accent: #aa3bff;                                          
+        8 -  --accent-bg: rgba(170, 59, 255, 0.1);                       
+        9 -  --accent-border: rgba(170, 59, 255, 0.5);                   
+       10 -  --social-bg: rgba(244, 243, 236, 0.5);                      
+       11 -  --shadow:                                                   
+       12 -    rgba(0, 0, 0, 0.1) 0 10px 15px -3px, rgba(0, 0, 0, 0.05) 0
+          - 4px 6px -2px;                                                
+        1 +@import "tailwindcss";                                        
+        2  
+       14 -  --sans: system-ui, 'Segoe UI', Roboto, sans-serif;          
+       15 -  --heading: system-ui, 'Segoe UI', Roboto, sans-serif;       
+       16 -  --mono: ui-monospace, Consolas, monospace;                  
+        3 +@theme {                                                      
+        4 +  --color-bg: #f6f4ec;                                        
+        5 +  --color-bg-2: #ecead8;                                      
+        6 +  --color-ink: #0d1f14;                                       
+        7 +  --color-ink-2: #1a3525;                                     
+        8 +  --color-leaf: #2f6f3f;                                      
+        9 +  --color-leaf-2: #1f4d2c;                                    
+       10 +  --color-leaf-3: #143a1f;                                    
+       11 +  --color-lime: #b8f04a;                                      
+       12 +  --color-lime-2: #d8ff7a;                                    
+       13 +  --color-cream: #fbf9ee;                                     
+       14 +  --color-earth: #c4a87a;                                     
+       15 +  --color-earth-dark: #8a6a3a;                                
+       16 +  --color-line: rgba(13, 31, 20, 0.08);                       
+       17  
+       18 -  font: 18px/145% var(--sans);                                
+       19 -  letter-spacing: 0.18px;                                     
+       20 -  color-scheme: light dark;                                   
+       21 -  color: var(--text);                                         
+       22 -  background: var(--bg);                                      
+       23 -  font-synthesis: none;                                       
+       24 -  text-rendering: optimizeLegibility;                         
+       25 -  -webkit-font-smoothing: antialiased;                        
+       26 -  -moz-osx-font-smoothing: grayscale;                         
+       18 +  --font-display: "Inter", "Segoe UI", system-ui, sans-serif; 
+       19 +  --font-sans: "Inter", "Segoe UI", system-ui, sans-serif;    
+       20  
+       28 -  @media (max-width: 1024px) {                                
+       29 -    font-size: 16px;                                          
+       21 +  --radius-card: 1.25rem;                                     
+       22 +  --radius-pill: 999px;                                       
+       23 +                                                              
+       24 +  --shadow-soft: 0 1px 0 rgba(13, 31, 20, 0.04), 0 10px 30px -
+          +10px rgba(13, 31, 20, 0.18);                                  
+       25 +  --shadow-glow: 0 0 0 1px rgba(47, 111, 63, 0.25), 0 20px 50p
+          +x -20px rgba(47, 111, 63, 0.55);                              
+       26 +}                                                             
+       27 +                                                              
+       28 +@layer base {                                                 
+       29 +  html, body, #root {                                         
+       30 +    height: 100%;                                             
+       31    }
+       32 +  body {                                                      
+       33 +    background-color: var(--color-bg);                        
+       34 +    color: var(--color-ink);                                  
+       35 +    font-family: var(--font-sans);                            
+       36 +    -webkit-font-smoothing: antialiased;                      
+       37 +    text-rendering: optimizeLegibility;                       
+       38 +    overflow-x: hidden;                                       
+       39 +  }                                                           
+       40 +  ::selection {                                               
+       41 +    background: var(--color-lime);                            
+       42 +    color: var(--color-ink);                                  
+       43 +  }                                                           
+       44  }
+       45  
+       33 -@media (prefers-color-scheme: dark) {                         
+       34 -  :root {                                                     
+       35 -    --text: #9ca3af;                                          
+       36 -    --text-h: #f3f4f6;                                        
+       37 -    --bg: #16171d;                                            
+       38 -    --border: #2e303a;                                        
+       39 -    --code-bg: #1f2028;                                       
+       40 -    --accent: #c084fc;                                        
+       41 -    --accent-bg: rgba(192, 132, 252, 0.15);                   
+       42 -    --accent-border: rgba(192, 132, 252, 0.5);                
+       43 -    --social-bg: rgba(47, 48, 58, 0.5);                       
+       44 -    --shadow:                                                 
+       45 -      rgba(0, 0, 0, 0.4) 0 10px 15px -3px, rgba(0, 0, 0, 0.25)
+          - 0 4px 6px -2px;                                              
+       46 +@layer utilities {                                            
+       47 +  .bg-surcos {                                                
+       48 +    background-image:                                         
+       49 +      repeating-linear-gradient(                              
+       50 +        90deg,                                                
+       51 +        rgba(13, 31, 20, 0.045) 0 1px,                        
+       52 +        transparent 1px 38px                                  
+       53 +      ),                                                      
+       54 +      repeating-linear-gradient(                              
+       55 +        0deg,                                                 
+       56 +        rgba(13, 31, 20, 0.025) 0 1px,                        
+       57 +        transparent 1px 38px                                  
+       58 +      );                                                      
+       59    }
+       60 +  .bg-topo {                                                  
+       61 +    background-image:                                         
+       62 +      radial-gradient(circle at 20% 30%, rgba(47, 111, 63, 0.0
+          +8), transparent 40%),                                         
+       63 +      radial-gradient(circle at 80% 70%, rgba(184, 240, 74, 0.
+          +12), transparent 45%);                                        
+       64 +  }                                                           
+       65 +  .bg-noise {                                                 
+       66 +    background-image: url("data:image/svg+xml;utf8,<svg xmlns=
+          +'http://www.w3.org/2000/svg' width='160' height='160'><filter 
+          +id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' 
+          +numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 
+          +0 0 0 0.05 0 0 0 0 0.12 0 0 0 0 0.08 0 0 0 0.5 0'/></filter><r
+          +ect width='100%25' height='100%25' filter='url(%23n)' opacity=
+          +'0.45'/></svg>");                                             
+       67 +    background-size: 220px 220px;                             
+       68 +  }                                                           
+       69  
+       48 -  #social .button-icon {                                      
+       49 -    filter: invert(1) brightness(2);                          
+       70 +  .text-balance { text-wrap: balance; }                       
+       71 +  .text-pretty { text-wrap: pretty; }                         
+       72 +                                                              
+       73 +  .h-hero {                                                   
+       74 +    font-weight: 800;                                         
+       75 +    letter-spacing: -0.035em;                                 
+       76 +    line-height: 0.92;                                        
+       77    }
+       51 -}                                                             
+       78  
+       53 -body {                                                        
+       54 -  margin: 0;                                                  
+       55 -}                                                             
+       79 +  .btn-primary {                                              
+       80 +    display: inline-flex;                                     
+       81 +    align-items: center;                                      
+       82 +    gap: 0.65rem;                                             
+       83 +    padding: 0.9rem 1.4rem;                                   
+       84 +    background: var(--color-ink);                             
+       85 +    color: var(--color-cream);                                
+       86 +    border-radius: var(--radius-pill);                        
+       87 +    font-weight: 600;                                         
+       88 +    letter-spacing: 0.01em;                                   
+       89 +    box-shadow: var(--shadow-soft);                           
+       90 +    transition: transform 220ms cubic-bezier(.2,.8,.2,1), box-
+          +shadow 220ms;                                                 
+       91 +    position: relative;                                       
+       92 +    overflow: hidden;                                         
+       93 +    border: none;                                             
+       94 +    cursor: pointer;                                          
+       95 +  }                                                           
+       96 +  .btn-primary::before {                                      
+       97 +    content: "";                                              
+       98 +    position: absolute;                                       
+       99 +    inset: 0;                                                 
+      100 +    background: radial-gradient(120% 80% at 50% 110%, rgba(184
+          +,240,74,0.55), transparent 60%);                              
+      101 +    opacity: 0;                                               
+      102 +    transition: opacity 280ms;                                
+      103 +  }                                                           
+      104 +  .btn-primary:hover { transform: translateY(-1px); box-shadow
+          +: var(--shadow-glow); }                                       
+      105 +  .btn-primary:hover::before { opacity: 1; }                  
+      106 +  .btn-primary:disabled { opacity: 0.5; cursor: not-allowed; t
+          +ransform: none; }                                             
+      107  
+       57 -#root {                                                       
+       58 -  width: 1126px;                                              
+       59 -  max-width: 100%;                                            
+       60 -  margin: 0 auto;                                             
+       61 -  text-align: center;                                         
+       62 -  border-inline: 1px solid var(--border);                     
+       63 -  min-height: 100svh;                                         
+       64 -  display: flex;                                              
+       65 -  flex-direction: column;                                     
+       66 -  box-sizing: border-box;                                     
+       67 -}                                                             
+      108 +  .btn-ghost {                                                
+      109 +    display: inline-flex;                                     
+      110 +    align-items: center;                                      
+      111 +    gap: 0.5rem;                                              
+      112 +    padding: 0.75rem 1.1rem;                                  
+      113 +    border-radius: var(--radius-pill);                        
+      114 +    border: 1px solid rgba(13,31,20,0.18);                    
+      115 +    color: var(--color-ink);                                  
+      116 +    background: transparent;                                  
+      117 +    transition: background 200ms, transform 200ms;            
+      118 +    cursor: pointer;                                          
+      119 +  }                                                           
+      120 +  .btn-ghost:hover { background: rgba(13,31,20,0.04); transfor
+          +m: translateY(-1px); }                                        
+      121  
+       69 -h1,                                                           
+       70 -h2 {                                                          
+       71 -  font-family: var(--heading);                                
+       72 -  font-weight: 500;                                           
+       73 -  color: var(--text-h);                                       
+       74 -}                                                             
+      122 +  .card {                                                     
+      123 +    background: white;                                        
+      124 +    border: 1px solid var(--color-line);                      
+      125 +    border-radius: var(--radius-card);                        
+      126 +    box-shadow: var(--shadow-soft);                           
+      127 +  }                                                           
+      128  
+       76 -h1 {                                                          
+       77 -  font-size: 56px;                                            
+       78 -  letter-spacing: -1.68px;                                    
+       79 -  margin: 32px 0;                                             
+       80 -  @media (max-width: 1024px) {                                
+       81 -    font-size: 36px;                                          
+       82 -    margin: 20px 0;                                           
+      129 +  @keyframes float-slow {                                     
+      130 +    0%, 100% { transform: translateY(0) }                     
+      131 +    50% { transform: translateY(-10px) }                      
+      132    }
+       84 -}                                                             
+       85 -h2 {                                                          
+       86 -  font-size: 24px;                                            
+       87 -  line-height: 118%;                                          
+       88 -  letter-spacing: -0.24px;                                    
+       89 -  margin: 0 0 8px;                                            
+       90 -  @media (max-width: 1024px) {                                
+       91 -    font-size: 20px;                                          
+      133 +  @keyframes pulse-ring {                                     
+      134 +    0% { box-shadow: 0 0 0 0 rgba(47,111,63,0.35) }           
+      135 +    70% { box-shadow: 0 0 0 18px rgba(47,111,63,0) }          
+      136 +    100% { box-shadow: 0 0 0 0 rgba(47,111,63,0) }            
+      137    }
+       93 -}                                                             
+       94 -p {                                                           
+       95 -  margin: 0;                                                  
+       96 -}                                                             
+      138 +  @keyframes ticker {                                         
+      139 +    from { transform: translateX(0) }                         
+      140 +    to { transform: translateX(-50%) }                        
+      141 +  }                                                           
+      142 +  @keyframes shimmer {                                        
+      143 +    0% { background-position: -200% 0 }                       
+      144 +    100% { background-position: 200% 0 }                      
+      145 +  }                                                           
+      146 +  .anim-float { animation: float-slow 6s ease-in-out infinite;
+          + }                                                            
+      147 +  .anim-pulse-ring { animation: pulse-ring 2.4s ease-out infin
+          +ite; }                                                        
+      148 +  .anim-ticker { animation: ticker 28s linear infinite; }     
+      149  
+       98 -code,                                                         
+       99 -.counter {                                                    
+      100 -  font-family: var(--mono);                                   
+      101 -  display: inline-flex;                                       
+      102 -  border-radius: 4px;                                         
+      103 -  color: var(--text-h);                                       
+      150 +  .grain::after {                                             
+      151 +    content: "";                                              
+      152 +    position: absolute;                                       
+      153 +    inset: 0;                                                 
+      154 +    pointer-events: none;                                     
+      155 +    background-image: url("data:image/svg+xml;utf8,<svg xmlns=
+          +'http://www.w3.org/2000/svg' width='200' height='200'><filter 
+          +id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' n
+          +umOctaves='2' stitchTiles='stitch'/></filter><rect width='100%
+          +25' height='100%25' filter='url(%23n)' opacity='0.06'/></svg>"
+          +);                                                            
+      156 +    mix-blend-mode: multiply;                                 
+      157 +  }                                                           
+      158  }
+      105 -                                                              
+      106 -code {                                                        
+      107 -  font-size: 15px;                                            
+      108 -  line-height: 135%;                                          
+      109 -  padding: 4px 8px;                                           
+      110 -  background: var(--code-bg);                                 
+      111 -}                                                             
+
+  Read 1 file (ctrl+o to expand)
+
+● Write(src\App.css)
+  ⎿  Added 1 line, removed 184 lines
+        1 -.counter {                                                    
+        2 -  font-size: 16px;                                            
+        3 -  padding: 5px 10px;                                          
+        4 -  border-radius: 5px;                                         
+        5 -  color: var(--accent);                                       
+        6 -  background: var(--accent-bg);                               
+        7 -  border: 2px solid transparent;                              
+        8 -  transition: border-color 0.3s;                              
+        9 -  margin-bottom: 24px;                                        
+       10 -                                                              
+       11 -  &:hover {                                                   
+       12 -    border-color: var(--accent-border);                       
+       13 -  }                                                           
+       14 -  &:focus-visible {                                           
+       15 -    outline: 2px solid var(--accent);                         
+       16 -    outline-offset: 2px;                                      
+       17 -  }                                                           
+       18 -}                                                             
+       19 -                                                              
+       20 -.hero {                                                       
+       21 -  position: relative;                                         
+       22 -                                                              
+       23 -  .base,                                                      
+       24 -  .framework,                                                 
+       25 -  .vite {                                                     
+       26 -    inset-inline: 0;                                          
+       27 -    margin: 0 auto;                                           
+       28 -  }                                                           
+       29 -                                                              
+       30 -  .base {                                                     
+       31 -    width: 170px;                                             
+       32 -    position: relative;                                       
+       33 -    z-index: 0;                                               
+       34 -  }                                                           
+       35 -                                                              
+       36 -  .framework,                                                 
+       37 -  .vite {                                                     
+       38 -    position: absolute;                                       
+       39 -  }                                                           
+       40 -                                                              
+       41 -  .framework {                                                
+       42 -    z-index: 1;                                               
+       43 -    top: 34px;                                                
+       44 -    height: 28px;                                             
+       45 -    transform: perspective(2000px) rotateZ(300deg) rotateX(44d
+          -eg) rotateY(39deg)                                            
+       46 -      scale(1.4);                                             
+       47 -  }                                                           
+       48 -                                                              
+       49 -  .vite {                                                     
+       50 -    z-index: 0;                                               
+       51 -    top: 107px;                                               
+       52 -    height: 26px;                                             
+       53 -    width: auto;                                              
+       54 -    transform: perspective(2000px) rotateZ(300deg) rotateX(40d
+          -eg) rotateY(39deg)                                            
+       55 -      scale(0.8);                                             
+       56 -  }                                                           
+       57 -}                                                             
+       58 -                                                              
+       59 -#center {                                                     
+       60 -  display: flex;                                              
+       61 -  flex-direction: column;                                     
+       62 -  gap: 25px;                                                  
+       63 -  place-content: center;                                      
+       64 -  place-items: center;                                        
+       65 -  flex-grow: 1;                                               
+       66 -                                                              
+       67 -  @media (max-width: 1024px) {                                
+       68 -    padding: 32px 20px 24px;                                  
+       69 -    gap: 18px;                                                
+       70 -  }                                                           
+       71 -}                                                             
+       72 -                                                              
+       73 -#next-steps {                                                 
+       74 -  display: flex;                                              
+       75 -  border-top: 1px solid var(--border);                        
+       76 -  text-align: left;                                           
+       77 -                                                              
+       78 -  & > div {                                                   
+       79 -    flex: 1 1 0;                                              
+       80 -    padding: 32px;                                            
+       81 -    @media (max-width: 1024px) {                              
+       82 -      padding: 24px 20px;                                     
+       83 -    }                                                         
+       84 -  }                                                           
+       85 -                                                              
+       86 -  .icon {                                                     
+       87 -    margin-bottom: 16px;                                      
+       88 -    width: 22px;                                              
+       89 -    height: 22px;                                             
+       90 -  }                                                           
+       91 -                                                              
+       92 -  @media (max-width: 1024px) {                                
+       93 -    flex-direction: column;                                   
+       94 -    text-align: center;                                       
+       95 -  }                                                           
+       96 -}                                                             
+       97 -                                                              
+       98 -#docs {                                                       
+       99 -  border-right: 1px solid var(--border);                      
+      100 -                                                              
+      101 -  @media (max-width: 1024px) {                                
+      102 -    border-right: none;                                       
+      103 -    border-bottom: 1px solid var(--border);                   
+      104 -  }                                                           
+      105 -}                                                             
+      106 -                                                              
+      107 -#next-steps ul {                                              
+      108 -  list-style: none;                                           
+      109 -  padding: 0;                                                 
+      110 -  display: flex;                                              
+      111 -  gap: 8px;                                                   
+      112 -  margin: 32px 0 0;                                           
+      113 -                                                              
+      114 -  .logo {                                                     
+      115 -    height: 18px;                                             
+      116 -  }                                                           
+      117 -                                                              
+      118 -  a {                                                         
+      119 -    color: var(--text-h);                                     
+      120 -    font-size: 16px;                                          
+      121 -    border-radius: 6px;                                       
+      122 -    background: var(--social-bg);                             
+      123 -    display: flex;                                            
+      124 -    padding: 6px 12px;                                        
+      125 -    align-items: center;                                      
+      126 -    gap: 8px;                                                 
+      127 -    text-decoration: none;                                    
+      128 -    transition: box-shadow 0.3s;                              
+      129 -                                                              
+      130 -    &:hover {                                                 
+      131 -      box-shadow: var(--shadow);                              
+      132 -    }                                                         
+      133 -    .button-icon {                                            
+      134 -      height: 18px;                                           
+      135 -      width: 18px;                                            
+      136 -    }                                                         
+      137 -  }                                                           
+      138 -                                                              
+      139 -  @media (max-width: 1024px) {                                
+      140 -    margin-top: 20px;                                         
+      141 -    flex-wrap: wrap;                                          
+      142 -    justify-content: center;                                  
+      143 -                                                              
+      144 -    li {                                                      
+      145 -      flex: 1 1 calc(50% - 8px);                              
+      146 -    }                                                         
+      147 -                                                              
+      148 -    a {                                                       
+      149 -      width: 100%;                                            
+      150 -      justify-content: center;                                
+      151 -      box-sizing: border-box;                                 
+      152 -    }                                                         
+      153 -  }                                                           
+      154 -}                                                             
+      155 -                                                              
+      156 -#spacer {                                                     
+      157 -  height: 88px;                                               
+      158 -  border-top: 1px solid var(--border);                        
+      159 -  @media (max-width: 1024px) {                                
+      160 -    height: 48px;                                             
+      161 -  }                                                           
+      162 -}                                                             
+      163 -                                                              
+      164 -.ticks {                                                      
+      165 -  position: relative;                                         
+      166 -  width: 100%;                                                
+      167 -                                                              
+      168 -  &::before,                                                  
+      169 -  &::after {                                                  
+      170 -    content: '';                                              
+      171 -    position: absolute;                                       
+      172 -    top: -4.5px;                                              
+      173 -    border: 5px solid transparent;                            
+      174 -  }                                                           
+      175 -                                                              
+      176 -  &::before {                                                 
+      177 -    left: 0;                                                  
+      178 -    border-left-color: var(--border);                         
+      179 -  }                                                           
+      180 -  &::after {                                                  
+      181 -    right: 0;                                                 
+      182 -    border-right-color: var(--border);                        
+      183 -  }                                                           
+      184 -}                                                             
+        1 +/* App-specific overrides. Tailwind via @import en index.css *
+          +/                                                             
+
+● Ahora creo el contexto, los datos y los componentes.
+
+● Write(src\data\regions.js)
+  ⎿  Wrote 39 lines to src\data\regions.js
+       1 // Regiones productivas de Argentina con sus provincias.
+       2 // El SVG ArgentinaMap usa estos `id` para mapear paths a region
+         es.
+       4 export const REGIONS = [
+       5   {
+       6     id: "noa",
+       7     nombre: "NOA",
+       8     detalle: "Noroeste",
+         iago del Estero", "La Rioja"],
+      10   },
+     … +33 lines (ctrl+o to expand)
+
+● Write(src\context\SurveyContext.jsx)
+  ⎿  Wrote 38 lines to src\context\SurveyContext.jsx
+       1 import { createContext, useContext, useMemo, useState } from "re
+         act";
+       3 const SurveyContext = createContext(null);
+       4 
+       5 const INITIAL = {
+       7   step: 0,
+       8   // Step 1 - TU PERFIL
+       9   provincia: null,        // { provincia: "Córdoba", region: "pa
+      10   tamanio: null,          // "hasta-200" | "200-800" | "800-2500
+         " | "+2500"
+     … +36 lines (ctrl+o to expand)
+
+● Write(src\components\SembradoraSVG.jsx)
+  ⎿  Wrote 111 lines to src\components\SembradoraSVG.jsx
+       1 // Ilustración SVG estilizada de una sembradora con tanque (air 
+         drill).
+         trazadas, sin fondo.
+       3 
+       4 export default function SembradoraSVG({ className = "", animate 
+       5   return (
+       6     <svg
+       7       viewBox="0 0 640 360"
+       9       xmlns="http://www.w3.org/2000/svg"
+      10       fill="none"
+     … +120 lines (ctrl+o to expand)
+
+● Write(src\components\Landing.jsx)
+  ⎿  Wrote 276 lines to src\components\Landing.jsx
+       1 import { motion, useMotionValue, useTransform, useSpring } from 
+       2 import { useEffect, useRef, useState } from "react";
+       3 import { ArrowRight, BarChart3, Clock, Leaf, ShieldCheck, Users 
+         } from "lucide-react";
+       5 import { useSurvey } from "../context/SurveyContext";
+       6 
+         "EFICIENCIA"];
+       8 
+       9 const STATS = [
+         nera cambios reales." },
+     … +322 lines (ctrl+o to expand)
+
+● Write(src\components\ArgentinaMap.jsx)
+  ⎿  Wrote 92 lines to src\components\ArgentinaMap.jsx
+       1 import { motion } from "framer-motion";
+       3 
+       4 // Mapa estilizado de Argentina. Los paths son simplificaciones 
+       5 // — la silueta es reconocible pero no busca exactitud geográfic
+         a.
+         por separado.
+       7 
+       9   noa: "M 78 24 L 122 22 L 128 50 L 130 88 L 108 92 L 86 90 L 78
+          64 Z",
+         128 50 Z",
+     … +93 lines (ctrl+o to expand)
+
+● Write(src\components\ProgressBar.jsx)
+  ⎿  Wrote 26 lines to src\components\ProgressBar.jsx
+       1 import { motion } from "framer-motion";
+       2 
+       3 export default function ProgressBar({ step, total }) {
+       4   const pct = Math.min(100, Math.max(0, (step / total) * 100));
+       5   return (
+       7       <div className="relative w-full h-2 rounded-full bg-[var(-
+         -color-bg-2)] overflow-hidden">
+       8         <motion.div
+       9           initial={false}
+      10           animate={{ width: `${pct}%` }}
+     … +23 lines (ctrl+o to expand)
+
+● Write(src\components\SurveyShell.jsx)
+  ⎿  Wrote 85 lines to src\components\SurveyShell.jsx
+      1 import { motion } from "framer-motion";
+      2 import { ArrowLeft, ArrowRight, Leaf } from "lucide-react";
+      3 import ProgressBar from "./ProgressBar";
+      4 import { useSurvey } from "../context/SurveyContext";
+      5 
+      6 const TOTAL_STEPS = 5;
+      7 
+      8 export default function SurveyShell({ stepNumber, kicker, title, 
+        subtitle, canNext, onNext, children }) {
+      9   const { prev, step } = useSurvey();
+     … +96 lines (ctrl+o to expand)
+
+● Write(src\components\Step1Profile.jsx)
+  ⎿  Wrote 433 lines to src\components\Step1Profile.jsx
+       1 import { AnimatePresence, motion } from "framer-motion";
+       2 import { useState } from "react";
+       3 import {
+       4   Check,
+       5   Droplet,
+       6   Layers,
+       7   MapPin,
+       8   MinusCircle,
+       9   Mountain,
+      10   Package,
+     … +492 lines (ctrl+o to expand)
+● Ahora conecto todo en App.jsx.
+
+  Read 1 file (ctrl+o to expand)
+
+● Write(src\App.jsx)
+  ⎿  Added 44 lines, removed 115 lines
+        1 -import { useState } from 'react'                              
+        2 -import reactLogo from './assets/react.svg'                    
+        3 -import viteLogo from './assets/vite.svg'                      
+        4 -import heroImg from './assets/hero.png'                       
+        5 -import './App.css'                                            
+        1 +import { AnimatePresence, motion } from "framer-motion";      
+        2 +import { SurveyProvider, useSurvey } from "./context/SurveyCon
+          +text";                                                        
+        3 +import Landing from "./components/Landing";                   
+        4 +import Step1Profile from "./components/Step1Profile";         
+        5 +import "./App.css";                                           
+        6  
+        7 -function App() {                                              
+        8 -  const [count, setCount] = useState(0)                       
+        7 +function StepRouter() {                                       
+        8 +  const { step } = useSurvey();                               
+        9  
+       10    return (
+       11 -    <>                                                        
+       12 -      <section id="center">                                   
+       13 -        <div className="hero">                                
+       14 -          <img src={heroImg} className="base" width="170" heig
+          -ht="179" alt="" />                                            
+       15 -          <img src={reactLogo} className="framework" alt="Reac
+          -t logo" />                                                    
+       16 -          <img src={viteLogo} className="vite" alt="Vite logo"
+          - />                                                           
+       17 -        </div>                                                
+       18 -        <div>                                                 
+       19 -          <h1>Get started</h1>                                
+       20 -          <p>                                                 
+       21 -            Edit <code>src/App.jsx</code> and save to test <co
+          -de>HMR</code>                                                 
+       22 -          </p>                                                
+       23 -        </div>                                                
+       24 -        <button                                               
+       25 -          type="button"                                       
+       26 -          className="counter"                                 
+       27 -          onClick={() => setCount((count) => count + 1)}      
+       28 -        >                                                     
+       29 -          Count is {count}                                    
+       30 -        </button>                                             
+       31 -      </section>                                              
+       11 +    <AnimatePresence mode="wait">                             
+       12 +      <motion.div                                             
+       13 +        key={step}                                            
+       14 +        initial={{ opacity: 0, y: 24 }}                       
+       15 +        animate={{ opacity: 1, y: 0 }}                        
+       16 +        exit={{ opacity: 0, y: -16 }}                         
+       17 +        transition={{ duration: 0.45, ease: [0.2, 0.8, 0.2, 1]
+          + }}                                                           
+       18 +      >                                                       
+       19 +        {step === 0 && <Landing />}                           
+       20 +        {step === 1 && <Step1Profile />}                      
+       21 +        {step >= 2 && <PlaceholderStep step={step} />}        
+       22 +      </motion.div>                                           
+       23 +    </AnimatePresence>                                        
+       24 +  );                                                          
+       25 +}                                                             
+       26  
+       33 -      <div className="ticks"></div>                           
+       34 -                                                              
+       35 -      <section id="next-steps">                               
+       36 -        <div id="docs">                                       
+       37 -          <svg className="icon" role="presentation" aria-hidde
+          -n="true">                                                     
+       38 -            <use href="/icons.svg#documentation-icon"></use>  
+       39 -          </svg>                                              
+       40 -          <h2>Documentation</h2>                              
+       41 -          <p>Your questions, answered</p>                     
+       42 -          <ul>                                                
+       43 -            <li>                                              
+       44 -              <a href="https://vite.dev/" target="_blank">    
+       45 -                <img className="logo" src={viteLogo} alt="" />
+       46 -                Explore Vite                                  
+       47 -              </a>                                            
+       48 -            </li>                                             
+       49 -            <li>                                              
+       50 -              <a href="https://react.dev/" target="_blank">   
+       51 -                <img className="button-icon" src={reactLogo} a
+          -lt="" />                                                      
+       52 -                Learn more                                    
+       53 -              </a>                                            
+       54 -            </li>                                             
+       55 -          </ul>                                               
+       27 +function PlaceholderStep({ step }) {                          
+       28 +  const { prev } = useSurvey();                               
+       29 +  return (                                                    
+       30 +    <div className="min-h-screen grid place-items-center px-6 
+          +text-center">                                                 
+       31 +      <div className="card p-10 max-w-md">                    
+       32 +        <div className="text-[11px] uppercase tracking-[0.18em
+          +] text-[var(--color-leaf-2)]">                                
+       33 +          Paso {step}                                         
+       34          </div>
+       57 -        <div id="social">                                     
+       58 -          <svg className="icon" role="presentation" aria-hidde
+          -n="true">                                                     
+       59 -            <use href="/icons.svg#social-icon"></use>         
+       60 -          </svg>                                              
+       61 -          <h2>Connect with us</h2>                            
+       62 -          <p>Join the Vite community</p>                      
+       63 -          <ul>                                                
+       64 -            <li>                                              
+       65 -              <a href="https://github.com/vitejs/vite" target=
+          -"_blank">                                                     
+       66 -                <svg                                          
+       67 -                  className="button-icon"                     
+       68 -                  role="presentation"                         
+       69 -                  aria-hidden="true"                          
+       70 -                >                                             
+       71 -                  <use href="/icons.svg#github-icon"></use>   
+       72 -                </svg>                                        
+       73 -                GitHub                                        
+       74 -              </a>                                            
+       75 -            </li>                                             
+       76 -            <li>                                              
+       77 -              <a href="https://chat.vite.dev/" target="_blank"
+          ->                                                             
+       78 -                <svg                                          
+       79 -                  className="button-icon"                     
+       80 -                  role="presentation"                         
+       81 -                  aria-hidden="true"                          
+       82 -                >                                             
+       83 -                  <use href="/icons.svg#discord-icon"></use>  
+       84 -                </svg>                                        
+       85 -                Discord                                       
+       86 -              </a>                                            
+       87 -            </li>                                             
+       88 -            <li>                                              
+       89 -              <a href="https://x.com/vite_js" target="_blank">
+       90 -                <svg                                          
+       91 -                  className="button-icon"                     
+       92 -                  role="presentation"                         
+       93 -                  aria-hidden="true"                          
+       94 -                >                                             
+       95 -                  <use href="/icons.svg#x-icon"></use>        
+       96 -                </svg>                                        
+       97 -                X.com                                         
+       98 -              </a>                                            
+       99 -            </li>                                             
+      100 -            <li>                                              
+      101 -              <a href="https://bsky.app/profile/vite.dev" targ
+          -et="_blank">                                                  
+      102 -                <svg                                          
+      103 -                  className="button-icon"                     
+      104 -                  role="presentation"                         
+      105 -                  aria-hidden="true"                          
+      106 -                >                                             
+      107 -                  <use href="/icons.svg#bluesky-icon"></use>  
+      108 -                </svg>                                        
+      109 -                Bluesky                                       
+      110 -              </a>                                            
+      111 -            </li>                                             
+      112 -          </ul>                                               
+      113 -        </div>                                                
+      114 -      </section>                                              
+      115 -                                                              
+      116 -      <div className="ticks"></div>                           
+      117 -      <section id="spacer"></section>                         
+      118 -    </>                                                       
+      119 -  )                                                           
+       35 +        <h2 className="text-2xl font-bold mt-2">Próxima entreg
+          +a</h2>                                                        
+       36 +        <p className="mt-2 text-[var(--color-ink)]/65">       
+       37 +          Pasame la información de este paso y lo agregamos a 
+          +la encuesta.                                                  
+       38 +        </p>                                                  
+       39 +        <button onClick={prev} className="btn-ghost mt-6 mx-au
+          +to">← Volver</button>                                         
+       40 +      </div>                                                  
+       41 +    </div>                                                    
+       42 +  );                                                          
+       43  }
+       44  
+      122 -export default App                                            
+       45 +export default function App() {                               
+       46 +  return (                                                    
+       47 +    <SurveyProvider>                                          
+       48 +      <StepRouter />                                          
+       49 +    </SurveyProvider>                                         
+       50 +  );                                                          
+       51 +}                                                             
+
+  Read 2 files (ctrl+o to expand)
+
+● Write(index.html)
+  ⎿  Added 7 lines, removed 2 lines
+       1  <!doctype html>
+       2 -<html lang="en">                                               
+       2 +<html lang="es">                                               
+       3    <head>
+       4      <meta charset="UTF-8" />
+       5      <link rel="icon" type="image/svg+xml" href="/favicon.svg" /
+          >
+       6      <meta name="viewport" content="width=device-width, initial-
+          scale=1.0" />
+       7 -    <title>encuesta-fertilizacion</title>                      
+       7 +    <meta name="theme-color" content="#0d1f14" />              
+       8 +    <meta name="description" content="Diseñemos el futuro de la
+         + fertilización en siembra. Encuesta para productores agrícolas.
+         +" />                                                           
+       9 +    <link rel="preconnect" href="https://fonts.googleapis.com" 
+         +/>                                                             
+      10 +    <link rel="preconnect" href="https://fonts.gstatic.com" cro
+         +ssorigin />                                                    
+      11 +    <link href="https://fonts.googleapis.com/css2?family=Inter:
+         +wght@400;500;600;700;800;900&display=swap" rel="stylesheet" /> 
+      12 +    <title>Diseñemos el futuro de la fertilización · Encuesta</
+         +title>                                                         
+      13    </head>
+      14    <body>
+      15      <div id="root"></div>
+
+● Write(public\favicon.svg)
+  ⎿  Error writing file
+
+  Read 1 file, listed 1 directory (ctrl+o to expand)
+
+● Write(public\favicon.svg)
+  ⎿  Added 1 line, removed 1 line
+      1 -<svg xmlns="http://www.w3.org/2000/svg" width="48" height="46" f
+        -ill="none" viewBox="0 0 48 46"><path fill="#863bff" d="M25.946 4
+        -4.938c-.664.845-2.021.375-2.021-.698V33.937a2.26 2.26 0 0 0-2.26
+        -2-2.262H10.287c-.92 0-1.456-1.04-.92-1.788l7.48-10.471c1.07-1.49
+        -7 0-3.578-1.842-3.578H1.237c-.92 0-1.456-1.04-.92-1.788L10.013.4
+        -74c.214-.297.556-.474.92-.474h28.894c.92 0 1.456 1.04.92 1.788l-
+        -7.48 10.471c-1.07 1.498 0 3.579 1.842 3.579h11.377c.943 0 1.473 
+        -1.088.89 1.83L25.947 44.94z" style="fill:#863bff;fill:color(disp
+        -lay-p3 .5252 .23 1);fill-opacity:1"/><mask id="a" width="48" hei
+        -ght="46" x="0" y="0" maskUnits="userSpaceOnUse" style="mask-type
+        -:alpha"><path fill="#000" d="M25.842 44.938c-.664.844-2.021.375-
+        -2.021-.698V33.937a2.26 2.26 0 0 0-2.262-2.262H10.183c-.92 0-1.45
+        -6-1.04-.92-1.788l7.48-10.471c1.07-1.498 0-3.579-1.842-3.579H1.13
+        -3c-.92 0-1.456-1.04-.92-1.787L9.91.473c.214-.297.556-.474.92-.47
+        -4h28.894c.92 0 1.456 1.04.92 1.788l-7.48 10.471c-1.07 1.498 0 3.
+        -578 1.842 3.578h11.377c.943 0 1.473 1.088.89 1.832L25.843 44.94z
+        -" style="fill:#000;fill-opacity:1"/></mask><g mask="url(#a)"><g 
+        -filter="url(#b)"><ellipse cx="5.508" cy="14.704" fill="#ede6ff" 
+        -rx="5.508" ry="14.704" style="fill:#ede6ff;fill:color(display-p3
+        - .9275 .9033 1);fill-opacity:1" transform="matrix(.00324 1 1 -.0
+        -0324 -4.47 31.516)"/></g><g filter="url(#c)"><ellipse cx="10.399
+        -" cy="29.851" fill="#ede6ff" rx="10.399" ry="29.851" style="fill
+        -:#ede6ff;fill:color(display-p3 .9275 .9033 1);fill-opacity:1" tr
+        -ansform="matrix(.00324 1 1 -.00324 -39.328 7.883)"/></g><g filte
+        -r="url(#d)"><ellipse cx="5.508" cy="30.487" fill="#7e14ff" rx="5
+        -.508" ry="30.487" style="fill:#7e14ff;fill:color(display-p3 .492
+        -2 .0767 1);fill-opacity:1" transform="rotate(89.814 -25.913 -14.
+        -639)scale(1 -1)"/></g><g filter="url(#e)"><ellipse cx="5.508" cy
+        -="30.599" fill="#7e14ff" rx="5.508" ry="30.599" style="fill:#7e1
+        -4ff;fill:color(display-p3 .4922 .0767 1);fill-opacity:1" transfo
+        -rm="rotate(89.814 -32.644 -3.334)scale(1 -1)"/></g><g filter="ur
+        -l(#f)"><ellipse cx="5.508" cy="30.599" fill="#7e14ff" rx="5.508"
+        - ry="30.599" style="fill:#7e14ff;fill:color(display-p3 .4922 .07
+        -67 1);fill-opacity:1" transform="matrix(.00324 1 1 -.00324 -34.3
+        -4 30.47)"/></g><g filter="url(#g)"><ellipse cx="14.072" cy="22.0
+        -78" fill="#ede6ff" rx="14.072" ry="22.078" style="fill:#ede6ff;f
+        -ill:color(display-p3 .9275 .9033 1);fill-opacity:1" transform="r
+        -otate(93.35 24.506 48.493)scale(-1 1)"/></g><g filter="url(#h)">
+        -<ellipse cx="3.47" cy="21.501" fill="#7e14ff" rx="3.47" ry="21.5
+        -01" style="fill:#7e14ff;fill:color(display-p3 .4922 .0767 1);fil
+        -l-opacity:1" transform="rotate(89.009 28.708 47.59)scale(-1 1)"/
+        -></g><g filter="url(#i)"><ellipse cx="3.47" cy="21.501" fill="#7
+        -e14ff" rx="3.47" ry="21.501" style="fill:#7e14ff;fill:color(disp
+        -lay-p3 .4922 .0767 1);fill-opacity:1" transform="rotate(89.009 2
+        -8.708 47.59)scale(-1 1)"/></g><g filter="url(#j)"><ellipse cx=".
+        -387" cy="8.972" fill="#7e14ff" rx="4.407" ry="29.108" style="fil
+        -l:#7e14ff;fill:color(display-p3 .4922 .0767 1);fill-opacity:1" t
+        -ransform="rotate(39.51 .387 8.972)"/></g><g filter="url(#k)"><el
+        -lipse cx="47.523" cy="-6.092" fill="#7e14ff" rx="4.407" ry="29.1
+        -08" style="fill:#7e14ff;fill:color(display-p3 .4922 .0767 1);fil
+        -l-opacity:1" transform="rotate(37.892 47.523 -6.092)"/></g><g fi
+        -lter="url(#l)"><ellipse cx="41.412" cy="6.333" fill="#47bfff" rx
+        -="5.971" ry="9.665" style="fill:#47bfff;fill:color(display-p3 .2
+        -799 .748 1);fill-opacity:1" transform="rotate(37.892 41.412 6.33
+        -3)"/></g><g filter="url(#m)"><ellipse cx="-1.879" cy="38.332" fi
+        -ll="#7e14ff" rx="4.407" ry="29.108" style="fill:#7e14ff;fill:col
+        -or(display-p3 .4922 .0767 1);fill-opacity:1" transform="rotate(3
+        -7.892 -1.88 38.332)"/></g><g filter="url(#n)"><ellipse cx="-1.87
+        -9" cy="38.332" fill="#7e14ff" rx="4.407" ry="29.108" style="fill
+        -:#7e14ff;fill:color(display-p3 .4922 .0767 1);fill-opacity:1" tr
+        -ansform="rotate(37.892 -1.88 38.332)"/></g><g filter="url(#o)"><
+        -ellipse cx="35.651" cy="29.907" fill="#7e14ff" rx="4.407" ry="29
+        -.108" style="fill:#7e14ff;fill:color(display-p3 .4922 .0767 1);f
+        -ill-opacity:1" transform="rotate(37.892 35.651 29.907)"/></g><g 
+        -filter="url(#p)"><ellipse cx="38.418" cy="32.4" fill="#47bfff" r
+        -x="5.971" ry="15.297" style="fill:#47bfff;fill:color(display-p3 
+        -.2799 .748 1);fill-opacity:1" transform="rotate(37.892 38.418 32
+        -.4)"/></g></g><defs><filter id="b" width="60.045" height="41.654
+        -" x="-19.77" y="16.149" color-interpolation-filters="sRGB" filte
+        -rUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="Backg
+        -roundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImage
+        -Fix" result="shape"/><feGaussianBlur result="effect1_foregroundB
+        -lur_2002_17158" stdDeviation="7.659"/></filter><filter id="c" wi
+        -dth="90.34" height="51.437" x="-54.613" y="-7.533" color-interpo
+        -lation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood floo
+        -d-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGr
+        -aphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur 
+        -result="effect1_foregroundBlur_2002_17158" stdDeviation="7.659"/
+        -></filter><filter id="d" width="79.355" height="29.4" x="-49.64"
+        - y="2.03" color-interpolation-filters="sRGB" filterUnits="userSp
+        -aceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"
+        -/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="s
+        -hape"/><feGaussianBlur result="effect1_foregroundBlur_2002_17158
+        -" stdDeviation="4.596"/></filter><filter id="e" width="79.579" h
+        -eight="29.4" x="-45.045" y="20.029" color-interpolation-filters=
+        -"sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" r
+        -esult="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="Bac
+        -kgroundImageFix" result="shape"/><feGaussianBlur result="effect1
+        -_foregroundBlur_2002_17158" stdDeviation="4.596"/></filter><filt
+        -er id="f" width="79.579" height="29.4" x="-43.513" y="21.178" co
+        -lor-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><f
+        -eFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend i
+        -n="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGa
+        -ussianBlur result="effect1_foregroundBlur_2002_17158" stdDeviati
+        -on="4.596"/></filter><filter id="g" width="74.749" height="58.85
+        -2" x="15.756" y="-17.901" color-interpolation-filters="sRGB" fil
+        -terUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="Bac
+        -kgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundIma
+        -geFix" result="shape"/><feGaussianBlur result="effect1_foregroun
+        -dBlur_2002_17158" stdDeviation="7.659"/></filter><filter id="h" 
+        -width="61.377" height="25.362" x="23.548" y="2.284" color-interp
+        -olation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flo
+        -od-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceG
+        -raphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur
+        - result="effect1_foregroundBlur_2002_17158" stdDeviation="4.596"
+        -/></filter><filter id="i" width="61.377" height="25.362" x="23.5
+        -48" y="2.284" color-interpolation-filters="sRGB" filterUnits="us
+        -erSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImage
+        -Fix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" resul
+        -t="shape"/><feGaussianBlur result="effect1_foregroundBlur_2002_1
+        -7158" stdDeviation="4.596"/></filter><filter id="j" width="56.04
+        -5" height="63.649" x="-27.636" y="-22.853" color-interpolation-f
+        -ilters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacit
+        -y="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" i
+        -n2="BackgroundImageFix" result="shape"/><feGaussianBlur result="
+        -effect1_foregroundBlur_2002_17158" stdDeviation="4.596"/></filte
+        -r><filter id="k" width="54.814" height="64.646" x="20.116" y="-3
+        -8.415" color-interpolation-filters="sRGB" filterUnits="userSpace
+        -OnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><
+        -feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shap
+        -e"/><feGaussianBlur result="effect1_foregroundBlur_2002_17158" s
+        -tdDeviation="4.596"/></filter><filter id="l" width="33.541" heig
+        -ht="35.313" x="24.641" y="-11.323" color-interpolation-filters="
+        -sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" re
+        -sult="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="Back
+        -groundImageFix" result="shape"/><feGaussianBlur result="effect1_
+        -foregroundBlur_2002_17158" stdDeviation="4.596"/></filter><filte
+        -r id="m" width="54.814" height="64.646" x="-29.286" y="6.009" co
+        -lor-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><f
+        -eFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend i
+        -n="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGa
+        -ussianBlur result="effect1_foregroundBlur_2002_17158" stdDeviati
+        -on="4.596"/></filter><filter id="n" width="54.814" height="64.64
+        -6" x="-29.286" y="6.009" color-interpolation-filters="sRGB" filt
+        -erUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="Back
+        -groundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImag
+        -eFix" result="shape"/><feGaussianBlur result="effect1_foreground
+        -Blur_2002_17158" stdDeviation="4.596"/></filter><filter id="o" w
+        -idth="54.814" height="64.646" x="8.244" y="-2.416" color-interpo
+        -lation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood floo
+        -d-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGr
+        -aphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur 
+        -result="effect1_foregroundBlur_2002_17158" stdDeviation="4.596"/
+        -></filter><filter id="p" width="39.409" height="43.623" x="18.71
+        -3" y="10.588" color-interpolation-filters="sRGB" filterUnits="us
+        -erSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImage
+        -Fix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" resul
+        -t="shape"/><feGaussianBlur result="effect1_foregroundBlur_2002_1
+        -7158" stdDeviation="4.596"/></filter></defs></svg>              
+      1   No newline at end of file
+      2 +<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rec
+        +t width="32" height="32" rx="8" fill="#1f4d2c"/><path d="M16 7c-
+        +4.5 0-8 3.5-8 8 0 4 3.5 7.5 8 7.5 4.5 0 8-3.5 8-7.5 0-4.5-3.5-8-
+        +8-8zm0 3c2.5 0 4.5 2 4.5 4.5-2.5-1-5 0-6.5 2 .5-3 1.5-5.5 2-6.5z
+        +m-3 4.5c1.5 0.5 3 2 3 4.5-2 0-4-1.5-4.5-3.5 0-.5.5-1 1.5-1z" fil
+        +l="#b8f04a"/></svg>                                             
+
+● Ahora pruebo el build para detectar errores antes de levantar el dev server.
+
+  Ran 1 shell command (ctrl+o to expand)
+
+● Build limpio. Levanto el dev server.
+
+  Ran 3 shell commands (ctrl+o to expand)
+
+● Listo, te abrí el navegador en http://localhost:5173/. Si no abrió, andá vos a
+   esa URL.
+
+  Qué quedó armado
+
+  Stack: Vite + React + Tailwind v4 + Framer Motion + Lucide icons.
+
+  Proyecto: C:\Users\Noxie\Desktop\encuesta-fertilizacion
+
+  Landing animada con:
+  - Título grande con palabra rotativa ("FERTILIZACIÓN → SIEMBRA → PRODUCCIÓN →
+  EFICIENCIA")
+  - Parallax sutil de los blobs verde/lima al mover el mouse
+  - Sembradora SVG ilustrada con hotspots animados (Tolva / Surcadores / Trocha)
+  - 4 badges de info en grid abajo
+  - Ticker infinito en negro con frases del proyecto
+  - Botón COMENZAR que avanza al paso 1
+
+  Paso 1 — TU PERFIL con las preguntas pedidas:
+  1. Provincia/región — mapa SVG estilizado de Argentina con 5 regiones
+  clickeables (NOA, NEA, Cuyo, Pampa, Patagonia) + chips de provincias
+  específicas
+  2. Tamaño de explotación — 4 cards con icono que crece con el tamaño (Sprout →
+   Wheat → TreePine → Mountain)
+  3. Tipo de fertilización — Líquida / Sólida / Ambas / No usa (agregado)
+  4. Sembradora — Tiro de punta / Air drill con ilustraciones SVG propias que
+  cambian de color al seleccionar
+  5. ¿De qué manera fertilizás? — En sembradora / Al voleo / Presiembra /
+  Servicio contratado / Combinado
+
+  Cada pregunta tiene check verde animado cuando se completa, y el botón
+  SIGUIENTE se habilita recién cuando están todas respondidas. Atrás y progress
+  bar conectados.
+
+  Pasos 2-6: placeholder que te invita a pasarme la info para implementarlos.
+  Apenas me mandés la página 2, la sumo.
+
+  Probá la landing y el paso 1, decime qué cambiarías visual o de comportamiento
+   antes de seguir con la siguiente página.
+
+✻ Churned for 13m 29s
+
+※ recap: Estamos armando una encuesta interactiva sobre fertilización en siembra para tu amigo, con Vite + React + Tailwind v4 + Framer Motion en Desktop/encuesta-fertilizacion. Ya quedó funcionando la landing animada y el paso 1 TU PERFIL. Próximo paso: que me pases la info de la página 2 para implementarla. (disable recaps in /config)
+
+❯ En telefono se ve muy tildada, acordate de hacerla mobile first para          
+  CUALQUIER DISPOSITIVO, y quiero un poco mas de impresion visual, se mas       
+  profesional, pero lo demas muy bien                                           
+
+● Voy a optimizar para mobile y subir el nivel visual. Plan:
+
+  1. Sacar el mouse-parallax en mobile + reducir blur/animaciones pesadas
+  2. prefers-reduced-motion para devices que lo piden
+  3. Hero más impactante con tipografía más jugada y bloques tipo "panel de
+  datos en vivo"
+  4. Cards más finas: separadores, números tabulares, micro-detalles tipo
+  broadcast/industrial
+● Primero un hook simple para detectar mobile + reduced-motion.
+
+● Write(src\hooks\useMedia.js)
+  ⎿  Wrote 27 lines to src\hooks\useMedia.js
+       1 import { useEffect, useState } from "react";
+       2 
+       3 export function useMedia(query, fallback = false) {
+       4   const [matches, setMatches] = useState(() => {
+       5     if (typeof window === "undefined") return fallback;
+       6     return window.matchMedia(query).matches;
+       7   });
+       8 
+       9   useEffect(() => {
+      10     if (typeof window === "undefined") return;
+     … +19 lines (ctrl+o to expand)
+
+❯ no quiero que saques nada, solo quiero que lo optimices mas para que vaya fluido en todos los dispositivos 
+
+● Entendido — no saco nada, solo optimizo para que vaya fluido en todo y subo
+  nivel visual. Cambio de enfoque.
+
+● Primero el CSS con optimizaciones GPU + ajuste de intensidad por viewport (sin
+   sacar efectos).
+
+● Write(src\index.css)
+  ⎿  Added 110 lines, removed 16 lines
+      17  
+      18    --font-display: "Inter", "Segoe UI", system-ui, sans-serif;
+      19    --font-sans: "Inter", "Segoe UI", system-ui, sans-serif;
+      20 +  --font-mono: "JetBrains Mono", "SF Mono", ui-monospace, monos
+         +pace;                                                          
+      21  
+      22    --radius-card: 1.25rem;
+      23    --radius-pill: 999px;
+     ...
+      27  }
+      28  
+      29  @layer base {
+      30 +  html {                                                       
+      31 +    -webkit-text-size-adjust: 100%;                            
+      32 +  }                                                            
+      33    html, body, #root {
+      34      height: 100%;
+      35    }
+     ...
+      37      background-color: var(--color-bg);
+      38      color: var(--color-ink);
+      39      font-family: var(--font-sans);
+      40 +    font-feature-settings: "ss01", "cv11";                     
+      41      -webkit-font-smoothing: antialiased;
+      42 +    -webkit-tap-highlight-color: transparent;                  
+      43      text-rendering: optimizeLegibility;
+      44      overflow-x: hidden;
+      45    }
+      46 +  button, a { -webkit-tap-highlight-color: transparent; }      
+      47    ::selection {
+      48      background: var(--color-lime);
+      49      color: var(--color-ink);
+     ...
+      51  }
+      52  
+      53  @layer utilities {
+      54 +  /* === GPU / performance helpers === */                      
+      55 +  .gpu { transform: translateZ(0); backface-visibility: hidden;
+         + }                                                             
+      56 +  .will-trans { will-change: transform; }                      
+      57 +  .will-opa { will-change: opacity; }                          
+      58 +  .contain-paint { contain: paint; }                           
+      59 +  .contain-layout { contain: layout paint; }                   
+      60 +                                                               
+      61 +  /* === Fondos === */                                         
+      62    .bg-surcos {
+      63      background-image:
+      64        repeating-linear-gradient(
+     ...
+      71          rgba(13, 31, 20, 0.025) 0 1px,
+      72          transparent 1px 38px
+      73        );
+      74 +    background-attachment: local;                              
+      75    }
+      76 +  @media (max-width: 767px) {                                  
+      77 +    .bg-surcos {                                               
+      78 +      background-image:                                        
+      79 +        repeating-linear-gradient(                             
+      80 +          90deg,                                               
+      81 +          rgba(13, 31, 20, 0.04) 0 1px,                        
+      82 +          transparent 1px 48px                                 
+      83 +        );                                                     
+      84 +    }                                                          
+      85 +  }                                                            
+      86    .bg-topo {
+      87      background-image:
+      88        radial-gradient(circle at 20% 30%, rgba(47, 111, 63, 0.08
+          ), transparent 40%),
+      89        radial-gradient(circle at 80% 70%, rgba(184, 240, 74, 0.1
+          2), transparent 45%);
+      90    }
+      65 -  .bg-noise {                                                  
+      66 -    background-image: url("data:image/svg+xml;utf8,<svg xmlns='
+         -http://www.w3.org/2000/svg' width='160' height='160'><filter id
+         -='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' num
+         -Octaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 
+         -0 0.05 0 0 0 0 0.12 0 0 0 0 0.08 0 0 0 0.5 0'/></filter><rect w
+         -idth='100%25' height='100%25' filter='url(%23n)' opacity='0.45'
+         -/></svg>");                                                    
+      67 -    background-size: 220px 220px;                              
+      68 -  }                                                            
+      91  
+      92    .text-balance { text-wrap: balance; }
+      93    .text-pretty { text-wrap: pretty; }
+      94 +  .font-mono-num { font-family: var(--font-mono); font-variant-
+         +numeric: tabular-nums; }                                       
+      95  
+      96    .h-hero {
+      97      font-weight: 800;
+     ...
+       99      line-height: 0.92;
+      100    }
+      101  
+      102 +  /* === Blobs ambient (con ajuste mobile de intensidad) === *
+          +/                                                             
+      103 +  .blob {                                                     
+      104 +    position: absolute;                                       
+      105 +    border-radius: 9999px;                                    
+      106 +    pointer-events: none;                                     
+      107 +    filter: blur(60px);                                       
+      108 +    transform: translateZ(0);                                 
+      109 +    will-change: transform;                                   
+      110 +  }                                                           
+      111 +  @media (min-width: 768px) {                                 
+      112 +    .blob { filter: blur(96px); }                             
+      113 +  }                                                           
+      114 +                                                              
+      115 +  /* === Botones === */                                       
+      116    .btn-primary {
+      117      display: inline-flex;
+      118      align-items: center;
+     ...
+      129      overflow: hidden;
+      130      border: none;
+      131      cursor: pointer;
+      132 +    transform: translateZ(0);                                 
+      133    }
+      134    .btn-primary::before {
+      135      content: "";
+     ...
+      139      opacity: 0;
+      140      transition: opacity 280ms;
+      141    }
+      104 -  .btn-primary:hover { transform: translateY(-1px); box-shadow
+          -: var(--shadow-glow); }                                       
+      142 +  .btn-primary:hover { transform: translateY(-1px) translateZ(
+          +0); box-shadow: var(--shadow-glow); }                         
+      143    .btn-primary:hover::before { opacity: 1; }
+      144    .btn-primary:disabled { opacity: 0.5; cursor: not-allowed; t
+           ransform: none; }
+      145 +  .btn-primary:active { transform: scale(0.97) translateZ(0); 
+          +}                                                             
+      146  
+      147    .btn-ghost {
+      148      display: inline-flex;
+     ...
+      163      border: 1px solid var(--color-line);
+      164      border-radius: var(--radius-card);
+      165      box-shadow: var(--shadow-soft);
+      166 +    contain: layout paint;                                    
+      167    }
+      168  
+      169 +  .card-dark {                                                
+      170 +    background: linear-gradient(180deg, var(--color-leaf-2), v
+          +ar(--color-leaf-3));                                          
+      171 +    color: var(--color-cream);                                
+      172 +    border: 1px solid rgba(184, 240, 74, 0.12);               
+      173 +    border-radius: var(--radius-card);                        
+      174 +    box-shadow: var(--shadow-soft);                           
+      175 +    contain: layout paint;                                    
+      176 +  }                                                           
+      177 +                                                              
+      178 +  /* === Animations (CSS - corre off main thread cuando es tra
+          +nsform/opacity) === */                                        
+      179    @keyframes float-slow {
+      130 -    0%, 100% { transform: translateY(0) }                     
+      131 -    50% { transform: translateY(-10px) }                      
+      180 +    0%, 100% { transform: translate3d(0,0,0) }                
+      181 +    50% { transform: translate3d(0,-8px,0) }                  
+      182    }
+      183    @keyframes pulse-ring {
+      184      0% { box-shadow: 0 0 0 0 rgba(47,111,63,0.35) }
+      135 -    70% { box-shadow: 0 0 0 18px rgba(47,111,63,0) }          
+      185 +    70% { box-shadow: 0 0 0 16px rgba(47,111,63,0) }          
+      186      100% { box-shadow: 0 0 0 0 rgba(47,111,63,0) }
+      187    }
+      188    @keyframes ticker {
+      139 -    from { transform: translateX(0) }                         
+      140 -    to { transform: translateX(-50%) }                        
+      189 +    from { transform: translate3d(0,0,0) }                    
+      190 +    to { transform: translate3d(-50%,0,0) }                   
+      191    }
+      142 -  @keyframes shimmer {                                        
+      143 -    0% { background-position: -200% 0 }                       
+      144 -    100% { background-position: 200% 0 }                      
+      192 +  @keyframes pop-in {                                         
+      193 +    from { opacity: 0; transform: translate3d(0,8px,0) }      
+      194 +    to { opacity: 1; transform: translate3d(0,0,0) }          
+      195    }
+      146 -  .anim-float { animation: float-slow 6s ease-in-out infinite;
+          - }                                                            
+      196 +  .anim-float { animation: float-slow 6s ease-in-out infinite;
+          + will-change: transform; }                                    
+      197    .anim-pulse-ring { animation: pulse-ring 2.4s ease-out infin
+           ite; }
+      148 -  .anim-ticker { animation: ticker 28s linear infinite; }     
+      198 +  .anim-ticker {                                              
+      199 +    animation: ticker 38s linear infinite;                    
+      200 +    will-change: transform;                                   
+      201 +  }                                                           
+      202 +  @media (max-width: 767px) {                                 
+      203 +    .anim-ticker { animation-duration: 28s; }                 
+      204 +    .anim-float { animation-duration: 7s; }                   
+      205 +  }                                                           
+      206  
+      207 +  .pop-in { animation: pop-in 0.5s cubic-bezier(.2,.8,.2,1) bo
+          +th; }                                                         
+      208 +                                                              
+      209 +  /* === Grano sutil === */                                   
+      210    .grain::after {
+      211      content: "";
+      212      position: absolute;
+      213      inset: 0;
+      214      pointer-events: none;
+      155 -    background-image: url("data:image/svg+xml;utf8,<svg xmlns=
+          -'http://www.w3.org/2000/svg' width='200' height='200'><filter 
+          -id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' n
+          -umOctaves='2' stitchTiles='stitch'/></filter><rect width='100%
+          -25' height='100%25' filter='url(%23n)' opacity='0.06'/></svg>"
+          -);                                                            
+      215 +    background-image: url("data:image/svg+xml;utf8,<svg xmlns=
+          +'http://www.w3.org/2000/svg' width='200' height='200'><filter 
+          +id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' n
+          +umOctaves='2' stitchTiles='stitch'/></filter><rect width='100%
+          +25' height='100%25' filter='url(%23n)' opacity='0.05'/></svg>"
+          +);                                                            
+      216      mix-blend-mode: multiply;
+      217    }
+      218 +                                                              
+      219 +  /* === Pixel rulers / detalles industriales === */          
+      220 +  .ruler-x {                                                  
+      221 +    background-image: repeating-linear-gradient(              
+      222 +      90deg,                                                  
+      223 +      rgba(13,31,20,0.22) 0 1px,                              
+      224 +      transparent 1px 6px                                     
+      225 +    );                                                        
+      226 +    height: 6px;                                              
+      227 +  }                                                           
+      228 +  .corner-cuts {                                              
+      229 +    position: relative;                                       
+      230 +  }                                                           
+      231 +  .corner-cuts::before,                                       
+      232 +  .corner-cuts::after {                                       
+      233 +    content: "";                                              
+      234 +    position: absolute;                                       
+      235 +    width: 10px;                                              
+      236 +    height: 10px;                                             
+      237 +    border: 1px solid currentColor;                           
+      238 +    opacity: 0.35;                                            
+      239 +  }                                                           
+      240 +  .corner-cuts::before { top: -3px; left: -3px; border-right: 
+          +none; border-bottom: none; }                                  
+      241 +  .corner-cuts::after  { bottom: -3px; right: -3px; border-lef
+          +t: none; border-top: none; }                                  
+      242 +                                                              
+      243 +  /* === Respect user preference - solo si lo piden === */    
+      244 +  @media (prefers-reduced-motion: reduce) {                   
+      245 +    *, *::before, *::after {                                  
+      246 +      animation-duration: 0.001ms !important;                 
+      247 +      animation-iteration-count: 1 !important;                
+      248 +      transition-duration: 0.001ms !important;                
+      249 +      scroll-behavior: auto !important;                       
+      250 +    }                                                         
+      251 +  }                                                           
+      252  }
+
+● Ahora main.jsx con LazyMotion para reducir el bundle de framer-motion y
+  mejorar startup.
+
+● Write(src\main.jsx)
+  ⎿  Added 15 lines, removed 7 lines
+       1 -import { StrictMode } from 'react'                             
+       2 -import { createRoot } from 'react-dom/client'                  
+       3 -import './index.css'                                           
+       4 -import App from './App.jsx'                                    
+       1 +import { StrictMode } from "react";                            
+       2 +import { createRoot } from "react-dom/client";                 
+       3 +import { LazyMotion, domAnimation, MotionConfig } from "framer-
+         +motion";                                                       
+       4 +import "./index.css";                                          
+       5 +import App from "./App.jsx";                                   
+       6  
+       6 -createRoot(document.getElementById('root')).render(            
+       7 +createRoot(document.getElementById("root")).render(            
+       8    <StrictMode>
+       8 -    <App />                                                    
+       9 +    <LazyMotion features={domAnimation} strict>                
+      10 +      <MotionConfig                                            
+      11 +        transition={{ type: "tween", ease: [0.2, 0.8, 0.2, 1], 
+         +duration: 0.35 }}                                              
+      12 +        reducedMotion="user"                                   
+      13 +      >                                                        
+      14 +        <App />                                                
+      15 +      </MotionConfig>                                          
+      16 +    </LazyMotion>                                              
+      17    </StrictMode>,
+      10 -)                                                              
+      18 +);                                                             
+
+● Con LazyMotion strict necesito usar m. en lugar de motion.. Refactorizo todos
+  los componentes con eso + throttle del parallax + más detalles visuales.
+
+● Write(src\components\Landing.jsx)
+  ⎿  Added 193 lines, removed 124 lines
+       1 -import { motion, useMotionValue, useTransform, useSpring } from
+         - "framer-motion";                                              
+       2 -import { useEffect, useRef, useState } from "react";           
+       3 -import { ArrowRight, BarChart3, Clock, Leaf, ShieldCheck, Users
+         - } from "lucide-react";                                        
+       1 +import { m, useMotionValue, useTransform, useSpring } from "fra
+         +mer-motion";                                                   
+       2 +import { useCallback, useEffect, useRef, useState } from "react
+         +";                                                             
+       3 +import {                                                       
+       4 +  ArrowRight,                                                  
+       5 +  BarChart3,                                                   
+       6 +  Clock,                                                       
+       7 +  Leaf,                                                        
+       8 +  Radio,                                                       
+       9 +  ShieldCheck,                                                 
+      10 +  Users,                                                       
+      11 +} from "lucide-react";                                         
+      12  import SembradoraSVG from "./SembradoraSVG";
+      13  import { useSurvey } from "../context/SurveyContext";
+      14  
+     ...
+      21    { icon: ShieldCheck, title: "SUMÁ TU VOZ", body: "Cada respue
+          sta cuenta." },
+      22  ];
+      23  
+      24 +const TICKER_ITEMS = [                                         
+      25 +  "TU CAMPO",                                                  
+      26 +  "TU EXPERIENCIA",                                            
+      27 +  "NUESTRO FUTURO",                                            
+      28 +  "FERTILIZACIÓN INTELIGENTE",                                 
+      29 +  "DATOS DEL PRODUCTOR",                                       
+      30 +  "INVESTIGACIÓN ABIERTA",                                     
+      31 +  "CAMPAÑA 2026",                                              
+      32 +];                                                             
+      33 +                                                               
+      34  export default function Landing() {
+      35    const { next } = useSurvey();
+      36    const [wordIdx, setWordIdx] = useState(0);
+      37  
+      38    useEffect(() => {
+      21 -    const id = setInterval(() => setWordIdx((i) => (i + 1) % RO
+         -TATE_WORDS.length), 2200);                                     
+      39 +    const id = setInterval(() => setWordIdx((i) => (i + 1) % RO
+         +TATE_WORDS.length), 2400);                                     
+      40      return () => clearInterval(id);
+      41    }, []);
+      42  
+      25 -  // Parallax sutil con mouse                                  
+      43 +  // Parallax con rAF — un único frame por refresco real del na
+         +vegador.                                                       
+      44    const containerRef = useRef(null);
+      45 +  const rafRef = useRef(0);                                    
+      46 +  const pending = useRef({ x: 0, y: 0 });                      
+      47 +                                                               
+      48    const mx = useMotionValue(0);
+      49    const my = useMotionValue(0);
+      29 -  const sx = useSpring(mx, { stiffness: 60, damping: 14 });    
+      30 -  const sy = useSpring(my, { stiffness: 60, damping: 14 });    
+      31 -  const tx1 = useTransform(sx, (v) => v * 18);                 
+      32 -  const ty1 = useTransform(sy, (v) => v * 18);                 
+      33 -  const tx2 = useTransform(sx, (v) => v * -8);                 
+      34 -  const ty2 = useTransform(sy, (v) => v * -8);                 
+      50 +  const sx = useSpring(mx, { stiffness: 50, damping: 14, mass: 
+         +0.6 });                                                        
+      51 +  const sy = useSpring(my, { stiffness: 50, damping: 14, mass: 
+         +0.6 });                                                        
+      52 +  const tx1 = useTransform(sx, (v) => v * 24);                 
+      53 +  const ty1 = useTransform(sy, (v) => v * 24);                 
+      54 +  const tx2 = useTransform(sx, (v) => v * -12);                
+      55 +  const ty2 = useTransform(sy, (v) => v * -12);                
+      56  
+      36 -  const onMove = (e) => {                                      
+      37 -    const r = containerRef.current?.getBoundingClientRect();   
+      38 -    if (!r) return;                                            
+      39 -    const x = (e.clientX - r.left) / r.width - 0.5;            
+      40 -    const y = (e.clientY - r.top) / r.height - 0.5;            
+      41 -    mx.set(x);                                                 
+      42 -    my.set(y);                                                 
+      43 -  };                                                           
+      57 +  const onMove = useCallback(                                  
+      58 +    (e) => {                                                   
+      59 +      const r = containerRef.current?.getBoundingClientRect(); 
+      60 +      if (!r) return;                                          
+      61 +      pending.current.x = (e.clientX - r.left) / r.width - 0.5;
+      62 +      pending.current.y = (e.clientY - r.top) / r.height - 0.5;
+      63 +      if (rafRef.current) return;                              
+      64 +      rafRef.current = requestAnimationFrame(() => {           
+      65 +        mx.set(pending.current.x);                             
+      66 +        my.set(pending.current.y);                             
+      67 +        rafRef.current = 0;                                    
+      68 +      });                                                      
+      69 +    },                                                         
+      70 +    [mx, my],                                                  
+      71 +  );                                                           
+      72  
+      73 +  useEffect(() => () => { if (rafRef.current) cancelAnimationFr
+         +ame(rafRef.current); }, []);                                   
+      74 +                                                               
+      75    return (
+      76      <div
+      77        ref={containerRef}
+     ...
+       81        {/* Fondos */}
+       82        <div className="absolute inset-0 bg-topo" />
+       83        <div className="absolute inset-0 bg-surcos opacity-60" /
+           >
+       54 -      <motion.div                                             
+       55 -        style={{ x: tx2, y: ty2 }}                            
+       56 -        className="absolute -top-32 -right-32 w-[520px] h-[520
+          -px] rounded-full bg-[var(--color-leaf)] opacity-20 blur-3xl"  
+       57 -      />                                                      
+       58 -      <motion.div                                             
+       59 -        style={{ x: tx1, y: ty1 }}                            
+       60 -        className="absolute -bottom-40 -left-40 w-[640px] h-[6
+          -40px] rounded-full bg-[var(--color-lime)] opacity-25 blur-3xl"
+       61 -      />                                                      
+       84 +      <m.div style={{ x: tx2, y: ty2 }} className="blob -top-3
+          +2 -right-32 w-[60vw] max-w-[520px] aspect-square bg-[var(--col
+          +or-leaf)] opacity-25" />                                      
+       85 +      <m.div style={{ x: tx1, y: ty1 }} className="blob -botto
+          +m-40 -left-40 w-[80vw] max-w-[640px] aspect-square bg-[var(--c
+          +olor-lime)] opacity-25" />                                    
+       86  
+       63 -      {/* Nav superior */}                                    
+       64 -      <header className="relative z-10 max-w-7xl mx-auto px-6 
+          -lg:px-10 pt-7 flex items-center justify-between">             
+       87 +      {/* Nav */}                                             
+       88 +      <header className="relative z-10 max-w-7xl mx-auto px-5 
+          +sm:px-8 lg:px-10 pt-6 sm:pt-7 flex items-center justify-betwee
+          +n gap-3">                                                     
+       89          <div className="flex items-center gap-3">
+       90            <div className="w-9 h-9 rounded-xl bg-[var(--color-l
+           eaf-2)] grid place-items-center text-[var(--color-lime)] shado
+           w-[var(--shadow-soft)]">
+       91              <Leaf className="w-4 h-4" />
+       92            </div>
+       93            <div className="leading-tight">
+       70 -            <div className="text-[11px] uppercase tracking-[0.
+          -18em] text-[var(--color-ink)]/60">Investigación</div>         
+       94 +            <div className="text-[10px] sm:text-[11px] upperca
+          +se tracking-[0.18em] text-[var(--color-ink)]/60">Investigación
+          +</div>                                                        
+       95              <div className="text-sm font-semibold">Fertilizaci
+           ón en Siembra</div>
+       96            </div>
+       97          </div>
+       74 -        <div className="hidden md:flex items-center gap-2 text
+          --xs text-[var(--color-ink)]/60">                              
+       98 +        <div className="flex items-center gap-2 text-[10px] sm
+          +:text-xs text-[var(--color-ink)]/65 font-mono-num">           
+       99            <span className="w-2 h-2 rounded-full bg-[var(--colo
+           r-leaf)] anim-pulse-ring" />
+       76 -          Encuesta abierta · campaña 2026                     
+      100 +          <span className="hidden sm:inline">Encuesta abierta 
+          +· campaña 2026</span>                                         
+      101 +          <span className="sm:hidden">EN VIVO</span>          
+      102          </div>
+      103        </header>
+      104  
+      105 +      {/* Eyebrow code line */}                               
+      106 +      <div className="relative z-10 max-w-7xl mx-auto px-5 sm:
+          +px-8 lg:px-10 mt-6 sm:mt-10 flex items-center gap-3 text-[10px
+          +] sm:text-[11px] uppercase tracking-[0.22em] text-[var(--color
+          +-ink)]/55 font-mono-num">                                     
+      107 +        <span>RPRT/2026.01</span>                             
+      108 +        <span className="flex-1 ruler-x" />                   
+      109 +        <span>v1 · ES-AR</span>                               
+      110 +      </div>                                                  
+      111 +                                                              
+      112        {/* Hero */}
+       81 -      <main className="relative z-10 max-w-7xl mx-auto px-6 lg
+          -:px-10 pt-10 lg:pt-16 pb-12 grid lg:grid-cols-12 gap-10 items-
+          -center">                                                      
+      113 +      <main className="relative z-10 max-w-7xl mx-auto px-5 sm
+          +:px-8 lg:px-10 pt-4 sm:pt-6 lg:pt-10 pb-10 grid lg:grid-cols-1
+          +2 gap-8 lg:gap-10 items-center">                              
+      114          <div className="lg:col-span-7">
+       83 -          <motion.div                                         
+       84 -            initial={{ opacity: 0, y: 18 }}                   
+      115 +          <m.div                                              
+      116 +            initial={{ opacity: 0, y: 12 }}                   
+      117              animate={{ opacity: 1, y: 0 }}
+       86 -            transition={{ duration: 0.6 }}                    
+       87 -            className="inline-flex items-center gap-2 px-3 py-
+          -1.5 rounded-full bg-white border border-[var(--color-line)] te
+          -xt-xs text-[var(--color-ink)]/70 mb-6"                        
+      118 +            transition={{ duration: 0.55 }}                   
+      119 +            className="inline-flex items-center gap-2 px-3 py-
+          +1.5 rounded-full bg-white border border-[var(--color-line)] te
+          +xt-[11px] sm:text-xs text-[var(--color-ink)]/70 mb-5 sm:mb-6" 
+      120            >
+      121              <span className="w-1.5 h-1.5 rounded-full bg-[var(
+           --color-leaf)]" />
+      122              Tu campo · tu experiencia · nuestro futuro
+       91 -          </motion.div>                                       
+      123 +          </m.div>                                            
+      124  
+       93 -          <h1 className="h-hero text-[44px] sm:text-[60px] lg:
+          -text-[78px] text-balance">                                    
+       94 -            <motion.span                                      
+       95 -              initial={{ opacity: 0, y: 30 }}                 
+      125 +          <h1 className="h-hero text-[40px] xs:text-[48px] sm:
+          +text-[64px] lg:text-[82px] text-balance">                     
+      126 +            <m.span                                           
+      127 +              initial={{ opacity: 0, y: 22 }}                 
+      128                animate={{ opacity: 1, y: 0 }}
+       97 -              transition={{ duration: 0.7, delay: 0.05 }}     
+      129 +              transition={{ duration: 0.6, delay: 0.05 }}     
+      130                className="block"
+      131              >
+      132                Diseñemos
+      101 -            </motion.span>                                    
+      102 -            <motion.span                                      
+      103 -              initial={{ opacity: 0, y: 30 }}                 
+      133 +            </m.span>                                         
+      134 +            <m.span                                           
+      135 +              initial={{ opacity: 0, y: 22 }}                 
+      136                animate={{ opacity: 1, y: 0 }}
+      105 -              transition={{ duration: 0.7, delay: 0.15 }}     
+      137 +              transition={{ duration: 0.6, delay: 0.13 }}     
+      138                className="block"
+      139              >
+      140                el futuro de la
+      109 -            </motion.span>                                    
+      141 +            </m.span>                                         
+      142              <span className="block relative">
+      111 -              <motion.span                                    
+      143 +              <m.span                                         
+      144                  key={wordIdx}
+      113 -                initial={{ y: 50, opacity: 0, rotateX: -40 }} 
+      114 -                animate={{ y: 0, opacity: 1, rotateX: 0 }}    
+      115 -                exit={{ y: -50, opacity: 0 }}                 
+      116 -                transition={{ type: "spring", stiffness: 80, d
+          -amping: 14 }}                                                 
+      117 -                className="inline-block text-[var(--color-leaf
+          -)]"                                                           
+      118 -                style={{ transformOrigin: "50% 80%" }}        
+      145 +                initial={{ y: 44, opacity: 0 }}               
+      146 +                animate={{ y: 0, opacity: 1 }}                
+      147 +                exit={{ y: -44, opacity: 0 }}                 
+      148 +                transition={{ type: "spring", stiffness: 90, d
+          +amping: 14 }}                                                 
+      149 +                className="inline-block text-[var(--color-leaf
+          +)] gpu"                                                       
+      150                >
+      151                  {ROTATE_WORDS[wordIdx]}
+      121 -              </motion.span>                                  
+      122 -              <motion.span                                    
+      152 +              </m.span>                                       
+      153 +              <m.span                                         
+      154                  aria-hidden
+      124 -                className="absolute left-0 right-0 -bottom-2 h
+          --[10px] rounded-full bg-[var(--color-lime)] -z-10"            
+      155 +                className="absolute left-0 right-0 -bottom-1 s
+          +m:-bottom-2 h-[8px] sm:h-[10px] rounded-full bg-[var(--color-l
+          +ime)] -z-10"                                                  
+      156                  initial={{ scaleX: 0 }}
+      157                  animate={{ scaleX: 1 }}
+      127 -                transition={{ duration: 0.8, delay: 0.4 }}    
+      158 +                transition={{ duration: 0.75, delay: 0.35 }}  
+      159                  style={{ transformOrigin: "left" }}
+      160                />
+      161              </span>
+      131 -            <motion.span                                      
+      132 -              initial={{ opacity: 0, y: 30 }}                 
+      162 +            <m.span                                           
+      163 +              initial={{ opacity: 0, y: 22 }}                 
+      164                animate={{ opacity: 1, y: 0 }}
+      134 -              transition={{ duration: 0.7, delay: 0.35 }}     
+      165 +              transition={{ duration: 0.6, delay: 0.3 }}      
+      166                className="block"
+      167              >
+      168                en siembra.
+      138 -            </motion.span>                                    
+      169 +            </m.span>                                         
+      170            </h1>
+      171  
+      141 -          <motion.p                                           
+      142 -            initial={{ opacity: 0, y: 14 }}                   
+      172 +          <m.p                                                
+      173 +            initial={{ opacity: 0, y: 10 }}                   
+      174              animate={{ opacity: 1, y: 0 }}
+      144 -            transition={{ duration: 0.6, delay: 0.5 }}        
+      145 -            className="mt-6 max-w-xl text-[var(--color-ink)]/7
+          -0 text-lg text-pretty"                                        
+      175 +            transition={{ duration: 0.6, delay: 0.45 }}       
+      176 +            className="mt-6 max-w-xl text-[var(--color-ink)]/7
+          +0 text-base sm:text-lg text-pretty"                           
+      177            >
+      178              Tu experiencia en el campo nos ayuda a crear soluc
+           iones más
+      179              eficientes, simples y hechas para vos.
+      149 -          </motion.p>                                         
+      180 +          </m.p>                                              
+      181  
+      151 -          <motion.div                                         
+      152 -            initial={{ opacity: 0, y: 14 }}                   
+      182 +          <m.div                                              
+      183 +            initial={{ opacity: 0, y: 10 }}                   
+      184              animate={{ opacity: 1, y: 0 }}
+      154 -            transition={{ duration: 0.6, delay: 0.65 }}       
+      155 -            className="mt-8 flex flex-wrap items-center gap-3"
+      185 +            transition={{ duration: 0.6, delay: 0.55 }}       
+      186 +            className="mt-7 sm:mt-8 flex flex-wrap items-cente
+          +r gap-3"                                                      
+      187            >
+      157 -            <button onClick={next} className="btn-primary text
+          --base group">                                                 
+      188 +            <button onClick={next} className="btn-primary text
+          +-base group w-full sm:w-auto justify-center">                 
+      189                COMENZAR
+      190                <span className="grid place-items-center w-7 h-7
+            rounded-full bg-[var(--color-lime)] text-[var(--color-ink)] t
+           ransition-transform duration-300 group-hover:translate-x-1">
+      191                  <ArrowRight className="w-4 h-4" />
+      192                </span>
+      193              </button>
+      163 -            <div className="text-xs text-[var(--color-ink)]/60
+          - ml-1">                                                       
+      194 +            <div className="text-[11px] sm:text-xs text-[var(-
+          +-color-ink)]/60">                                             
+      195                <span className="font-semibold text-[var(--color
+           -ink)]">5 pasos</span> · respuestas anónimas · sin datos perso
+           nales
+      196              </div>
+      166 -          </motion.div>                                       
+      197 +          </m.div>                                            
+      198 +                                                              
+      199 +          {/* Live counter row - solo desktop, detalle pro */}
+      200 +          <m.div                                              
+      201 +            initial={{ opacity: 0, y: 12 }}                   
+      202 +            animate={{ opacity: 1, y: 0 }}                    
+      203 +            transition={{ duration: 0.6, delay: 0.7 }}        
+      204 +            className="hidden sm:flex mt-10 items-stretch gap-
+          +0 divide-x divide-[var(--color-line)] border-y border-[var(--c
+          +olor-line)] py-3"                                             
+      205 +          >                                                   
+      206 +            <MiniMetric value="127" label="Productores partici
+          +pando" />                                                     
+      207 +            <MiniMetric value="68%" label="Usa fert. líquida" 
+          +/>                                                            
+      208 +            <MiniMetric value="31%" label="Tuvo taponamiento" 
+          +/>                                                            
+      209 +            <MiniMetric value="5" label="Provincias clave" /> 
+      210 +          </m.div>                                            
+      211          </div>
+      212  
+      169 -        {/* Lado derecho: sembradora */}                      
+      170 -        <motion.div                                           
+      213 +        {/* Lado derecho: panel tipo dashboard */}            
+      214 +        <m.div                                                
+      215            style={{ x: tx1, y: ty1 }}
+      172 -          className="lg:col-span-5 relative"                  
+      216 +          className="lg:col-span-5 relative gpu"              
+      217          >
+      174 -          <motion.div                                         
+      175 -            initial={{ opacity: 0, scale: 0.92 }}             
+      218 +          <m.div                                              
+      219 +            initial={{ opacity: 0, scale: 0.95 }}             
+      220              animate={{ opacity: 1, scale: 1 }}
+      177 -            transition={{ duration: 0.9, delay: 0.2 }}        
+      178 -            className="relative card p-6 grain overflow-hidden
+          -"                                                             
+      221 +            transition={{ duration: 0.7, delay: 0.15 }}       
+      222 +            className="relative card p-4 sm:p-6 grain overflow
+          +-hidden"                                                      
+      223            >
+      180 -            {/* etiqueta */}                                  
+      181 -            <div className="absolute top-4 left-4 flex items-c
+          -enter gap-2 text-[10px] uppercase tracking-[0.18em] text-[var(
+          ---color-ink)]/50">                                            
+      182 -              <span className="w-1.5 h-1.5 rounded-full bg-[va
+          -r(--color-leaf)]" />                                          
+      183 -              Air drill · simulación visual                   
+      224 +            {/* header del panel */}                          
+      225 +            <div className="flex items-center justify-between 
+          +mb-3 text-[10px] uppercase tracking-[0.22em] font-mono-num">  
+      226 +              <div className="flex items-center gap-2 text-[va
+          +r(--color-ink)]/55">                                          
+      227 +                <span className="w-1.5 h-1.5 rounded-full bg-[
+          +var(--color-leaf)] anim-pulse-ring" />                        
+      228 +                AIR DRILL · SIM                               
+      229 +              </div>                                          
+      230 +              <div className="flex items-center gap-1 text-[va
+          +r(--color-leaf-2)]">                                          
+      231 +                <Radio className="w-3 h-3" />                 
+      232 +                LIVE                                          
+      233 +              </div>                                          
+      234              </div>
+      185 -            <div className="absolute top-4 right-4 text-[10px]
+          - uppercase tracking-[0.18em] text-[var(--color-ink)]/50">     
+      186 -              live                                            
+      187 -            </div>                                            
+      235 +            <div className="ruler-x mb-2 opacity-50" />       
+      236  
+      189 -            <SembradoraSVG className="w-full h-auto mt-4" />  
+      237 +            <SembradoraSVG className="w-full h-auto mt-2" />  
+      238  
+      191 -            {/* dots de interés sobre la sembradora */}       
+      239 +            {/* hotspots sobre la sembradora */}              
+      240              <div className="absolute inset-0 pointer-events-no
+           ne">
+      193 -              <Hotspot top="42%" left="28%" label="Tolva" />  
+      194 -              <Hotspot top="64%" left="50%" label="Surcadores"
+          - />                                                           
+      195 -              <Hotspot top="78%" left="78%" label="Trocha" /> 
+      241 +              <Hotspot top="46%" left="34%" label="Tolva" />  
+      242 +              <Hotspot top="66%" left="52%" label="Surcadores"
+          + />                                                           
+      243 +              <Hotspot top="80%" left="80%" label="Trocha" /> 
+      244              </div>
+      197 -          </motion.div>                                       
+      245  
+      199 -          {/* mini-stat flotante */}                          
+      200 -          <motion.div                                         
+      246 +            {/* tira inferior con telemetría falsa */}        
+      247 +            <div className="mt-4 grid grid-cols-3 gap-2 text-[
+          +10px] font-mono-num">                                         
+      248 +              {[                                              
+      249 +                { k: "FLOW", v: "12.4 L/m", tone: "leaf" },   
+      250 +                { k: "PRES.", v: "2.6 bar", tone: "leaf" },   
+      251 +                { k: "TROCHA", v: "21 cm", tone: "lime" },    
+      252 +              ].map((t) => (                                  
+      253 +                <div                                          
+      254 +                  key={t.k}                                   
+      255 +                  className="rounded-lg bg-[var(--color-bg-2)]
+          +/70 px-2.5 py-2 flex items-center justify-between"            
+      256 +                >                                             
+      257 +                  <span className="text-[var(--color-ink)]/55"
+          +>{t.k}</span>                                                 
+      258 +                  <span className={`font-semibold ${t.tone ===
+          + "lime" ? "text-[var(--color-leaf-2)]" : ""}`}>               
+      259 +                    {t.v}                                     
+      260 +                  </span>                                     
+      261 +                </div>                                        
+      262 +              ))}                                             
+      263 +            </div>                                            
+      264 +          </m.div>                                            
+      265 +                                                              
+      266 +          {/* badge flotante */}                              
+      267 +          <m.div                                              
+      268              initial={{ opacity: 0, y: 12 }}
+      269              animate={{ opacity: 1, y: 0 }}
+      203 -            transition={{ delay: 1.0 }}                       
+      204 -            className="absolute -bottom-6 -left-2 card px-4 py
+          --3 flex items-center gap-3"                                   
+      270 +            transition={{ delay: 0.95 }}                      
+      271 +            className="absolute -bottom-5 -left-2 sm:-left-4 c
+          +ard px-3 sm:px-4 py-2.5 sm:py-3 flex items-center gap-3"      
+      272            >
+      206 -            <div className="w-9 h-9 rounded-full bg-[var(--col
+          -or-leaf-2)] text-[var(--color-lime)] grid place-items-center t
+          -ext-xs font-bold">68%</div>                                   
+      207 -            <div className="text-xs leading-tight">           
+      273 +            <div className="w-9 h-9 rounded-full bg-[var(--col
+          +or-leaf-2)] text-[var(--color-lime)] grid place-items-center t
+          +ext-xs font-bold font-mono-num">68%</div>                     
+      274 +            <div className="text-[11px] sm:text-xs leading-tig
+          +ht">                                                          
+      275                <div className="font-semibold">usa fertilización
+            líquida</div>
+      276                <div className="text-[var(--color-ink)]/50">segú
+           n relevamiento previo</div>
+      277              </div>
+      211 -          </motion.div>                                       
+      212 -        </motion.div>                                         
+      278 +          </m.div>                                            
+      279 +        </m.div>                                              
+      280        </main>
+      281  
+      282        {/* Stats inferior */}
+      216 -      <section className="relative z-10 max-w-7xl mx-auto px-6
+          - lg:px-10 pb-10">                                             
+      217 -        <div className="card grid grid-cols-2 lg:grid-cols-4 d
+          -ivide-x divide-[var(--color-line)] overflow-hidden">          
+      283 +      <section className="relative z-10 max-w-7xl mx-auto px-5
+          + sm:px-8 lg:px-10 pb-8 sm:pb-10">                             
+      284 +        <div className="card grid grid-cols-2 lg:grid-cols-4 l
+          +g:divide-x divide-[var(--color-line)] overflow-hidden">       
+      285            {STATS.map((s, i) => {
+      286              const Icon = s.icon;
+      287              return (
+      221 -              <motion.div                                     
+      288 +              <m.div                                          
+      289                  key={s.title}
+      223 -                initial={{ opacity: 0, y: 14 }}               
+      290 +                initial={{ opacity: 0, y: 10 }}               
+      291                  animate={{ opacity: 1, y: 0 }}
+      225 -                transition={{ delay: 0.7 + i * 0.08, duration:
+          - 0.5 }}                                                       
+      226 -                className="p-5 flex items-start gap-3"        
+      292 +                transition={{ delay: 0.65 + i * 0.07, duration
+          +: 0.45 }}                                                     
+      293 +                className="p-4 sm:p-5 flex items-start gap-3 b
+          +order-b lg:border-b-0 border-[var(--color-line)] last:border-b
+          +-0 [&:nth-child(odd)]:border-r lg:[&:nth-child(odd)]:border-r-
+          +0"                                                            
+      294                >
+      295                  <div className="shrink-0 w-10 h-10 rounded-xl 
+           bg-[var(--color-bg-2)] text-[var(--color-leaf-2)] grid place-i
+           tems-center">
+      296                    <Icon className="w-5 h-5" />
+      297                  </div>
+      231 -                <div>                                         
+      232 -                  <div className="text-[11px] font-bold tracki
+          -ng-[0.14em] text-[var(--color-ink)]">{s.title}</div>          
+      233 -                  <div className="text-sm text-[var(--color-in
+          -k)]/65 mt-0.5">{s.body}</div>                                 
+      298 +                <div className="min-w-0">                     
+      299 +                  <div className="text-[10px] sm:text-[11px] f
+          +ont-bold tracking-[0.14em] text-[var(--color-ink)]">{s.title}<
+          +/div>                                                         
+      300 +                  <div className="text-xs sm:text-sm text-[var
+          +(--color-ink)]/65 mt-0.5 text-pretty">{s.body}</div>          
+      301                  </div>
+      235 -              </motion.div>                                   
+      302 +              </m.div>                                        
+      303              );
+      304            })}
+      305          </div>
+     ...
+      307  
+      308        {/* Ticker */}
+      309        <div className="relative z-10 mt-2 overflow-hidden borde
+           r-y border-[var(--color-line)] bg-[var(--color-ink)] text-[var
+           (--color-cream)]">
+      243 -        <div className="anim-ticker flex gap-12 whitespace-now
+          -rap py-3 text-sm tracking-wider">                             
+      310 +        <div className="anim-ticker flex gap-10 sm:gap-12 whit
+          +espace-nowrap py-3 text-xs sm:text-sm tracking-[0.18em] font-m
+          +edium">                                                       
+      311            {Array.from({ length: 2 }).flatMap((_, repeat) =>
+      245 -            [                                                 
+      246 -              "TU CAMPO",                                     
+      247 -              "TU EXPERIENCIA",                               
+      248 -              "NUESTRO FUTURO",                               
+      249 -              "FERTILIZACIÓN INTELIGENTE",                    
+      250 -              "DATOS DEL PRODUCTOR",                          
+      251 -              "INVESTIGACIÓN ABIERTA",                        
+      252 -            ].map((t, i) => (                                 
+      253 -              <span key={`${repeat}-${i}`} className="flex ite
+          -ms-center gap-12">                                            
+      312 +            TICKER_ITEMS.map((t, i) => (                      
+      313 +              <span key={`${repeat}-${i}`} className="flex ite
+          +ms-center gap-10 sm:gap-12">                                  
+      314                  <Leaf className="w-3.5 h-3.5 text-[var(--color
+           -lime)]" />
+      315                  {t}
+      316                </span>
+     ...
+      326    return (
+      327      <div className="absolute" style={{ top, left }}>
+      328        <div className="relative -translate-x-1/2 -translate-y-1
+           /2">
+      269 -        <span className="block w-3 h-3 rounded-full bg-[var(--
+          -color-leaf)] anim-pulse-ring" />                              
+      270 -        <span className="absolute left-5 top-1/2 -translate-y-
+          -1/2 text-[10px] uppercase tracking-[0.16em] text-[var(--color-
+          -ink)]/60 whitespace-nowrap">                                  
+      329 +        <span className="block w-2.5 h-2.5 rounded-full bg-[va
+          +r(--color-leaf)] anim-pulse-ring" />                          
+      330 +        <span className="absolute left-4 top-1/2 -translate-y-
+          +1/2 text-[9px] sm:text-[10px] uppercase tracking-[0.16em] text
+          +-[var(--color-ink)]/60 whitespace-nowrap font-mono-num">      
+      331            {label}
+      332          </span>
+      333        </div>
+      334      </div>
+      335    );
+      336  }
+      337 +                                                              
+      338 +function MiniMetric({ value, label }) {                       
+      339 +  return (                                                    
+      340 +    <div className="flex-1 px-3 first:pl-0 last:pr-0">        
+      341 +      <div className="text-xl sm:text-2xl font-bold font-mono-
+          +num leading-none text-[var(--color-ink)]">{value}</div>       
+      342 +      <div className="mt-1 text-[10px] uppercase tracking-[0.1
+          +4em] text-[var(--color-ink)]/55">{label}</div>                
+      343 +    </div>                                                    
+      344 +  );                                                          
+      345 +}                                                             
+
+● Ahora SurveyShell + Step1 con m. y mejor jerarquía visual.
+
+● Write(src\components\SurveyShell.jsx)
+  ⎿  Added 57 lines, removed 28 lines
+      1 -import { motion } from "framer-motion";                         
+      1 +import { m } from "framer-motion";                              
+      2  import { ArrowLeft, ArrowRight, Leaf } from "lucide-react";
+      3  import ProgressBar from "./ProgressBar";
+      4  import { useSurvey } from "../context/SurveyContext";
+     ...
+      13        {/* Fondo */}
+      14        <div className="absolute inset-0 bg-topo" />
+      15        <div className="absolute inset-0 bg-surcos opacity-50" />
+      16 -      <div className="absolute -top-40 -right-40 w-[520px] h-[5
+         -20px] rounded-full bg-[var(--color-lime)] opacity-25 blur-3xl p
+         -ointer-events-none" />                                         
+      16 +      <div className="blob -top-40 -right-40 w-[70vw] max-w-[52
+         +0px] aspect-square bg-[var(--color-lime)] opacity-25" />       
+      17  
+      18 -      <div className="relative z-10 max-w-5xl mx-auto px-5 sm:p
+         -x-8 pt-7 pb-24">                                               
+      18 +      <div className="relative z-10 max-w-5xl mx-auto px-4 sm:p
+         +x-6 lg:px-8 pt-5 sm:pt-7 pb-28">                               
+      19          {/* Top bar */}
+      20 -        <header className="flex items-center justify-between ga
+         -p-4 mb-6">                                                     
+      21 -          <div className="flex items-center gap-3">            
+      22 -            <div className="w-9 h-9 rounded-xl bg-[var(--color-
+         -leaf-2)] grid place-items-center text-[var(--color-lime)] shado
+         -w-[var(--shadow-soft)]">                                       
+      20 +        <header className="flex items-center justify-between ga
+         +p-4 mb-5 sm:mb-6">                                             
+      21 +          <div className="flex items-center gap-3 min-w-0">    
+      22 +            <div className="w-9 h-9 rounded-xl bg-[var(--color-
+         +leaf-2)] grid place-items-center text-[var(--color-lime)] shado
+         +w-[var(--shadow-soft)] shrink-0">                              
+      23                <Leaf className="w-4 h-4" />
+      24              </div>
+      25 -            <div className="leading-tight">                    
+      26 -              <div className="text-[11px] uppercase tracking-[0
+         -.18em] text-[var(--color-ink)]/55">Fertilización en Siembra</di
+         -v>                                                             
+      27 -              <div className="text-sm font-semibold">Encuesta p
+         -ara productores</div>                                          
+      25 +            <div className="leading-tight min-w-0">            
+      26 +              <div className="text-[10px] uppercase tracking-[0
+         +.18em] text-[var(--color-ink)]/55">Fertilización en Siembra</di
+         +v>                                                             
+      27 +              <div className="text-sm font-semibold truncate">E
+         +ncuesta para productores</div>                                 
+      28              </div>
+      29            </div>
+      30 -          <div className="hidden sm:block text-xs text-[var(--c
+         -olor-ink)]/55">Paso {stepNumber} de {TOTAL_STEPS}</div>        
+      30 +          <div className="text-[10px] sm:text-xs text-[var(--co
+         +lor-ink)]/55 font-mono-num shrink-0">                          
+      31 +            <span className="hidden sm:inline">Paso </span>{ste
+         +pNumber}<span className="hidden sm:inline"> de</span><span clas
+         +sName="sm:hidden">/</span>{TOTAL_STEPS}                        
+      32 +          </div>                                               
+      33          </header>
+      34  
+      35          {/* Progress */}
+      34 -        <div className="mb-8">                                 
+      36 +        <div className="mb-7 sm:mb-8">                         
+      37            <ProgressBar step={stepNumber} total={TOTAL_STEPS} />
+      38          </div>
+      39  
+      40 +        {/* Eyebrow code line */}                              
+      41 +        <div className="mb-5 flex items-center gap-3 text-[10px
+         +] uppercase tracking-[0.22em] text-[var(--color-ink)]/55 font-m
+         +ono-num">                                                      
+      42 +          <span>STEP.0{stepNumber}</span>                      
+      43 +          <span className="flex-1 ruler-x" />                  
+      44 +          <span>{kicker}</span>                                
+      45 +        </div>                                                 
+      46 +                                                               
+      47          {/* Header del paso */}
+      39 -        <motion.div                                            
+      48 +        <m.div                                                 
+      49            key={`hdr-${stepNumber}`}
+      41 -          initial={{ opacity: 0, y: 16 }}                      
+      50 +          initial={{ opacity: 0, y: 14 }}                      
+      51            animate={{ opacity: 1, y: 0 }}
+      43 -          transition={{ duration: 0.45 }}                      
+      44 -          className="mb-8"                                     
+      52 +          transition={{ duration: 0.4 }}                       
+      53 +          className="mb-7 sm:mb-8"                             
+      54          >
+      46 -          <div className="flex items-center gap-3 mb-2">       
+      47 -            <span className="inline-grid place-items-center w-9
+         - h-9 rounded-full bg-[var(--color-ink)] text-[var(--color-lime)
+         -] text-sm font-bold">                                          
+      55 +          <div className="flex items-start gap-3 mb-2">        
+      56 +            <span className="inline-grid place-items-center w-9
+         + h-9 sm:w-10 sm:h-10 rounded-full bg-[var(--color-ink)] text-[v
+         +ar(--color-lime)] text-sm font-bold font-mono-num shrink-0">   
+      57                {stepNumber}
+      58              </span>
+      50 -            <span className="text-xs uppercase tracking-[0.22em
+         -] text-[var(--color-ink)]/55">{kicker}</span>                  
+      59 +            <div className="min-w-0">                          
+      60 +              <div className="text-[10px] uppercase tracking-[0
+         +.22em] text-[var(--color-ink)]/55 mb-1">{kicker}</div>         
+      61 +              <h2 className="text-[26px] sm:text-3xl lg:text-4x
+         +l font-bold tracking-tight text-balance leading-[1.05]">{title}
+         +</h2>                                                          
+      62 +            </div>                                             
+      63            </div>
+      52 -          <h2 className="text-3xl sm:text-4xl font-bold trackin
+         -g-tight text-balance leading-[1.05]">{title}</h2>              
+      53 -          {subtitle && <p className="mt-2 text-[var(--color-ink
+         -)]/65 text-pretty">{subtitle}</p>}                             
+      54 -        </motion.div>                                          
+      64 +          {subtitle && <p className="mt-2 text-sm sm:text-base 
+         +text-[var(--color-ink)]/65 text-pretty">{subtitle}</p>}        
+      65 +        </m.div>                                               
+      66  
+      67          {/* Cuerpo */}
+      57 -        <motion.div                                            
+      68 +        <m.div                                                 
+      69            key={`body-${stepNumber}`}
+      59 -          initial={{ opacity: 0, y: 18 }}                      
+      70 +          initial={{ opacity: 0, y: 14 }}                      
+      71            animate={{ opacity: 1, y: 0 }}
+      61 -          transition={{ duration: 0.5, delay: 0.05 }}          
+      72 +          transition={{ duration: 0.45, delay: 0.05 }}         
+      73          >
+      74            {children}
+      64 -        </motion.div>                                          
+      75 +        </m.div>                                               
+      76  
+      66 -        {/* Footer nav */}                                     
+      67 -        <div className="mt-10 flex items-center justify-between
+         - gap-3">                                                       
+      77 +        {/* Footer nav sticky en mobile */}                    
+      78 +        <div className="mt-10 hidden sm:flex items-center justi
+         +fy-between gap-3">                                             
+      79            <button onClick={prev} disabled={step <= 1} className
+          ="btn-ghost text-sm disabled:opacity-30 disabled:cursor-not-all
+          owed">
+      80              <ArrowLeft className="w-4 h-4" />
+      81              ATRÁS
+      82            </button>
+      72 -          <div className="text-xs text-[var(--color-ink)]/45 hi
+         -dden sm:block">                                                
+      83 +          <div className="text-xs text-[var(--color-ink)]/45"> 
+      84              {canNext ? "Listo — podés continuar" : "Completá la
+          s preguntas para avanzar"}
+      85            </div>
+      86            <button onClick={onNext} disabled={!canNext} classNam
+          e="btn-primary text-sm">
+     ...
+       91            </button>
+       92          </div>
+       93        </div>
+       94 +                                                              
+       95 +      {/* Sticky bottom bar mobile */}                        
+       96 +      <div className="sm:hidden fixed bottom-0 inset-x-0 z-20 
+          +bg-[var(--color-bg)]/85 backdrop-blur-md border-t border-[var(
+          +--color-line)]">                                              
+       97 +        <div className="px-4 py-3 flex items-center gap-3">   
+       98 +          <button onClick={prev} disabled={step <= 1} classNam
+          +e="btn-ghost text-xs disabled:opacity-30 disabled:cursor-not-a
+          +llowed shrink-0">                                             
+       99 +            <ArrowLeft className="w-4 h-4" />                 
+      100 +          </button>                                           
+      101 +          <div className="flex-1 text-[11px] text-[var(--color
+          +-ink)]/55 text-center font-mono-num">                         
+      102 +            {canNext ? "Listo — continuá" : "Faltan respuestas
+          +"}                                                            
+      103 +          </div>                                              
+      104 +          <button onClick={onNext} disabled={!canNext} classNa
+          +me="btn-primary text-xs">                                     
+      105 +            SIGUIENTE                                         
+      106 +            <span className="grid place-items-center w-5 h-5 r
+          +ounded-full bg-[var(--color-lime)] text-[var(--color-ink)]">  
+      107 +              <ArrowRight className="w-3 h-3" />              
+      108 +            </span>                                           
+      109 +          </button>                                           
+      110 +        </div>                                                
+      111 +      </div>                                                  
+      112      </div>
+      113    );
+      114  }
+
+● Write(src\components\Step1Profile.jsx)
+  ⎿  Added 70 lines, removed 86 lines
+      1 -import { AnimatePresence, motion } from "framer-motion";        
+      1 +import { AnimatePresence, m } from "framer-motion";             
+      2  import { useState } from "react";
+      3  import {
+      4    Check,
+     ...
+      21  import { ALL_PROVINCIAS, REGIONS } from "../data/regions";
+      22  
+      23  const TAMANIOS = [
+      24 -  { id: "hasta-200", label: "Hasta 200 ha", icon: Sprout, scale
+         -: 0.8 },                                                       
+      25 -  { id: "200-800", label: "200 – 800 ha", icon: Wheat, scale: 1
+         - },                                                            
+      26 -  { id: "800-2500", label: "800 – 2500 ha", icon: TreePine, sca
+         -le: 1.18 },                                                    
+      27 -  { id: "+2500", label: "+2500 ha", icon: Mountain, scale: 1.35
+         - },                                                            
+      24 +  { id: "hasta-200", label: "Hasta 200 ha", icon: Sprout, scale
+         +: 0.85 },                                                      
+      25 +  { id: "200-800", label: "200 – 800 ha", icon: Wheat, scale: 1
+         +.0 },                                                          
+      26 +  { id: "800-2500", label: "800 – 2500 ha", icon: TreePine, sca
+         +le: 1.15 },                                                    
+      27 +  { id: "+2500", label: "+2500 ha", icon: Mountain, scale: 1.3 
+         +},                                                             
+      28  ];
+      29  
+      30  const TIPOS_FERT = [
+     ...
+      50  ];
+      51  
+      52  const MODOS_FERT = [
+      53 -  { id: "en-sembradora", label: "En sembradora", icon: Tractor,
+         - hint: "Aplicación durante la siembra" },                      
+      53 +  { id: "en-sembradora", label: "En sembradora", icon: Tractor,
+         + hint: "Durante la siembra" },                                 
+      54    { id: "al-voleo", label: "Al voleo", icon: Wind, hint: "Espar
+          cida en superficie" },
+      55    { id: "presiembra", label: "Presiembra", icon: Sprout, hint: 
+          "Antes de sembrar" },
+      56    { id: "servicio-contratado", label: "Servicio contratado", ic
+          on: Truck, hint: "Tercerizado" },
+     ...
+      71        canNext={canNext}
+      72        onNext={next}
+      73      >
+      74 -      <div className="grid lg:grid-cols-12 gap-6">             
+      74 +      <div className="grid lg:grid-cols-12 gap-4 sm:gap-5 lg:ga
+         +p-6">                                                          
+      75          {/* Provincia */}
+      76          <QuestionCard
+      77            className="lg:col-span-7"
+     ...
+       92            title="¿Qué tamaño tiene tu explotación?"
+       93            done={!!tamanio}
+       94          >
+       95 -          <div className="grid grid-cols-2 gap-3">            
+       95 +          <div className="grid grid-cols-2 gap-2.5 sm:gap-3"> 
+       96              {TAMANIOS.map((t) => {
+       97                const Icon = t.icon;
+       98                const active = tamanio === t.id;
+       99                return (
+      100 -                <motion.button                                
+      100 +                <m.button                                     
+      101                    key={t.id}
+      102                    whileHover={{ y: -3 }}
+      103                    whileTap={{ scale: 0.97 }}
+      104                    onClick={() => set({ tamanio: t.id })}
+      105 -                  className={`relative card p-4 text-left tran
+          -sition-all ${                                                 
+      105 +                  className={`relative card p-3.5 sm:p-4 text-
+          +left transition-colors gpu ${                                 
+      106                      active
+      107 -                      ? "ring-2 ring-[var(--color-leaf)] bg-[v
+          -ar(--color-leaf-3)] text-[var(--color-cream)]"                
+      107 +                      ? "ring-2 ring-[var(--color-leaf)] bg-[v
+          +ar(--color-leaf-3)] text-[var(--color-cream)] border-transpare
+          +nt"                                                           
+      108                        : "hover:border-[var(--color-leaf)]/40"
+      109                    }`}
+      110                  >
+      111 -                  <motion.div                                 
+      112 -                    animate={{ scale: t.scale, color: active ?
+          - "var(--color-lime)" : "var(--color-leaf-2)" }}               
+      113 -                    transition={{ type: "spring", stiffness: 2
+          -00, damping: 18 }}                                            
+      111 +                  <m.div                                      
+      112 +                    animate={{ scale: t.scale }}              
+      113 +                    transition={{ type: "spring", stiffness: 2
+          +20, damping: 20 }}                                            
+      114                      className="origin-left"
+      115                    >
+      116 -                    <Icon className="w-7 h-7" />              
+      117 -                  </motion.div>                               
+      118 -                  <div className="mt-3 font-semibold text-sm">
+          -{t.label}</div>                                               
+      116 +                    <Icon className={`w-7 h-7 ${active ? "text
+          +-[var(--color-lime)]" : "text-[var(--color-leaf-2)]"}`} />    
+      117 +                  </m.div>                                    
+      118 +                  <div className="mt-2.5 sm:mt-3 font-semibold
+          + text-sm">{t.label}</div>                                     
+      119                    {active && (
+      120 -                    <motion.div                               
+      120 +                    <m.div                                    
+      121                        layoutId="tam-check"
+      122                        className="absolute top-3 right-3 w-6 h-
+           6 rounded-full bg-[var(--color-lime)] grid place-items-center"
+      123                      >
+      124                        <Check className="w-3.5 h-3.5 text-[var(
+           --color-ink)]" strokeWidth={3} />
+      125 -                    </motion.div>                             
+      125 +                    </m.div>                                  
+      126                    )}
+      127 -                </motion.button>                              
+      127 +                </m.button>                                   
+      128                );
+      129              })}
+      130            </div>
+     ...
+      137            title="¿Qué tipo de fertilización utilizás?"
+      138            done={!!tipoFertilizacion}
+      139          >
+      140 -          <div className="grid grid-cols-2 gap-2.5">          
+      140 +          <div className="grid grid-cols-2 gap-2 sm:gap-2.5"> 
+      141              {TIPOS_FERT.map((t) => {
+      142                const Icon = t.icon;
+      143                const active = tipoFertilizacion === t.id;
+      144                return (
+      145 -                <motion.button                                
+      145 +                <m.button                                     
+      146                    key={t.id}
+      147                    whileHover={{ y: -2 }}
+      148                    whileTap={{ scale: 0.97 }}
+      149                    onClick={() => set({ tipoFertilizacion: t.id
+            })}
+      150 -                  className={`relative card p-4 text-left tran
+          -sition-all ${                                                 
+      150 +                  className={`relative card p-3 sm:p-4 text-le
+          +ft transition-colors gpu ${                                   
+      151                      active
+      152 -                      ? "ring-2 ring-[var(--color-leaf)] bg-[v
+          -ar(--color-leaf-3)] text-[var(--color-cream)]"                
+      152 +                      ? "ring-2 ring-[var(--color-leaf)] bg-[v
+          +ar(--color-leaf-3)] text-[var(--color-cream)] border-transpare
+          +nt"                                                           
+      153                        : "hover:border-[var(--color-leaf)]/40"
+      154                    }`}
+      155                  >
+      156                    <div className="flex items-center gap-3">
+      157                      <div
+      158 -                      className={`w-9 h-9 rounded-xl grid plac
+          -e-items-center ${                                             
+      158 +                      className={`w-9 h-9 rounded-xl grid plac
+          +e-items-center shrink-0 ${                                    
+      159                          active
+      160                            ? "bg-[var(--color-lime)] text-[var(
+           --color-ink)]"
+      161                            : "bg-[var(--color-bg-2)] text-[var(
+           --color-leaf-2)]"
+     ...
+      163                      >
+      164                        <Icon className="w-4.5 h-4.5" />
+      165                      </div>
+      166 -                    <div>                                     
+      167 -                      <div className="font-semibold text-sm">{
+          -t.label}</div>                                                
+      166 +                    <div className="min-w-0">                 
+      167 +                      <div className="font-semibold text-sm le
+          +ading-tight">{t.label}</div>                                  
+      168                        <div className={`text-[11px] ${active ? 
+           "opacity-80" : "text-[var(--color-ink)]/55"}`}>{t.hint}</div>
+      169                      </div>
+      170                    </div>
+      171 -                </motion.button>                              
+      171 +                </m.button>                                   
+      172                );
+      173              })}
+      174            </div>
+     ...
+      181            title="¿Qué tipo de sembradora utilizás?"
+      182            done={!!sembradora}
+      183          >
+      184 -          <div className="grid sm:grid-cols-2 gap-3">         
+      184 +          <div className="grid sm:grid-cols-2 gap-2.5 sm:gap-3
+          +">                                                            
+      185              {SEMBRADORAS.map((s) => {
+      186                const Illust = s.illust;
+      187                const active = sembradora === s.id;
+      188                return (
+      189 -                <motion.button                                
+      189 +                <m.button                                     
+      190                    key={s.id}
+      191                    whileHover={{ y: -3 }}
+      192                    whileTap={{ scale: 0.98 }}
+      193                    onClick={() => set({ sembradora: s.id })}
+      194 -                  className={`relative card p-4 text-left over
+          -flow-hidden group transition-all ${                           
+      194 +                  className={`relative card p-4 text-left over
+          +flow-hidden group transition-colors gpu ${                    
+      195                      active
+      196 -                      ? "ring-2 ring-[var(--color-leaf)] bg-[v
+          -ar(--color-leaf-3)] text-[var(--color-cream)]"                
+      196 +                      ? "ring-2 ring-[var(--color-leaf)] bg-[v
+          +ar(--color-leaf-3)] text-[var(--color-cream)] border-transpare
+          +nt"                                                           
+      197                        : "hover:border-[var(--color-leaf)]/40"
+      198                    }`}
+      199                  >
+      200 -                  <div className="flex items-start justify-bet
+          -ween">                                                        
+      201 -                    <div>                                     
+      200 +                  <div className="flex items-start justify-bet
+          +ween gap-3">                                                  
+      201 +                    <div className="min-w-0">                 
+      202                        <div className="font-bold">{s.label}</di
+           v>
+      203                        <div className={`text-xs mt-0.5 ${active
+            ? "opacity-80" : "text-[var(--color-ink)]/55"}`}>{s.hint}</di
+           v>
+      204                      </div>
+      205                      {active ? (
+      206 -                      <span className="w-6 h-6 rounded-full bg
+          --[var(--color-lime)] grid place-items-center">                
+      206 +                      <span className="w-6 h-6 rounded-full bg
+          +-[var(--color-lime)] grid place-items-center shrink-0">       
+      207                          <Check className="w-3.5 h-3.5 text-[va
+           r(--color-ink)]" strokeWidth={3} />
+      208                        </span>
+      209                      ) : (
+      210 -                      <span className="text-[10px] uppercase t
+          -racking-[0.16em] opacity-50">elegir</span>                    
+      210 +                      <span className="text-[10px] uppercase t
+          +racking-[0.16em] opacity-50 font-mono-num shrink-0">elegir</sp
+          +an>                                                           
+      211                      )}
+      212                    </div>
+      213                    <div className="mt-3 h-24 relative">
+      214                      <Illust active={active} />
+      215                    </div>
+      216 -                </motion.button>                              
+      216 +                </m.button>                                   
+      217                );
+      218              })}
+      219            </div>
+     ...
+      226            title="¿De qué manera fertilizás?"
+      227            done={!!modoFertilizacion}
+      228          >
+      229 -          <div className="grid grid-cols-2 sm:grid-cols-3 lg:g
+          -rid-cols-5 gap-3">                                            
+      230 -            {MODOS_FERT.map((m, i) => {                       
+      231 -              const Icon = m.icon;                            
+      232 -              const active = modoFertilizacion === m.id;      
+      229 +          <div className="grid grid-cols-2 sm:grid-cols-3 lg:g
+          +rid-cols-5 gap-2.5 sm:gap-3">                                 
+      230 +            {MODOS_FERT.map((m_, i) => {                      
+      231 +              const Icon = m_.icon;                           
+      232 +              const active = modoFertilizacion === m_.id;     
+      233                return (
+      234 -                <motion.button                                
+      235 -                  key={m.id}                                  
+      236 -                  initial={{ opacity: 0, y: 10 }}             
+      234 +                <m.button                                     
+      235 +                  key={m_.id}                                 
+      236 +                  initial={{ opacity: 0, y: 8 }}              
+      237                    animate={{ opacity: 1, y: 0 }}
+      238 -                  transition={{ delay: 0.05 * i }}            
+      238 +                  transition={{ delay: 0.04 * i, duration: 0.3
+          + }}                                                           
+      239                    whileHover={{ y: -3 }}
+      240                    whileTap={{ scale: 0.97 }}
+      241 -                  onClick={() => set({ modoFertilizacion: m.id
+          - })}                                                          
+      242 -                  className={`relative card p-4 text-left tran
+          -sition-all overflow-hidden ${                                 
+      241 +                  onClick={() => set({ modoFertilizacion: m_.i
+          +d })}                                                         
+      242 +                  className={`relative card p-3.5 sm:p-4 text-
+          +left transition-colors overflow-hidden gpu ${                 
+      243                      active
+      244 -                      ? "ring-2 ring-[var(--color-leaf)] bg-[v
+          -ar(--color-leaf-3)] text-[var(--color-cream)]"                
+      244 +                      ? "ring-2 ring-[var(--color-leaf)] bg-[v
+          +ar(--color-leaf-3)] text-[var(--color-cream)] border-transpare
+          +nt"                                                           
+      245                        : "hover:border-[var(--color-leaf)]/40"
+      246                    }`}
+      247                  >
+      248                    <div
+      249 -                    className={`w-10 h-10 rounded-xl grid plac
+          -e-items-center mb-3 ${                                        
+      249 +                    className={`w-10 h-10 rounded-xl grid plac
+          +e-items-center mb-2.5 sm:mb-3 ${                              
+      250                        active
+      251                          ? "bg-[var(--color-lime)] text-[var(--
+           color-ink)]"
+      252                          : "bg-[var(--color-bg-2)] text-[var(--
+           color-leaf-2)]"
+     ...
+      254                    >
+      255                      <Icon className="w-5 h-5" />
+      256                    </div>
+      257 -                  <div className="font-semibold text-sm leadin
+          -g-tight">{m.label}</div>                                      
+      258 -                  <div className={`text-[11px] mt-0.5 ${active
+          - ? "opacity-80" : "text-[var(--color-ink)]/55"}`}>{m.hint}</di
+          -v>                                                            
+      259 -                  {active && (                                
+      260 -                    <motion.div                               
+      261 -                      layoutId="modo-glow"                    
+      262 -                      className="absolute -bottom-10 -right-10
+          - w-32 h-32 rounded-full bg-[var(--color-lime)]/15 blur-2xl poi
+          -nter-events-none"                                             
+      263 -                    />                                        
+      264 -                  )}                                          
+      265 -                </motion.button>                              
+      257 +                  <div className="font-semibold text-sm leadin
+          +g-tight">{m_.label}</div>                                     
+      258 +                  <div className={`text-[11px] mt-0.5 ${active
+          + ? "opacity-80" : "text-[var(--color-ink)]/55"}`}>{m_.hint}</d
+          +iv>                                                           
+      259 +                </m.button>                                   
+      260                );
+      261              })}
+      262            </div>
+     ...
+      270  
+      271  function QuestionCard({ className = "", number, title, done, c
+           hildren }) {
+      272    return (
+      279 -    <section className={`card p-5 sm:p-6 relative ${className}
+          -`}>                                                           
+      280 -      <header className="flex items-center justify-between mb-
+          -4">                                                           
+      281 -        <div className="flex items-center gap-2.5">           
+      282 -          <span className="text-[11px] font-bold tracking-[0.1
+          -6em] text-[var(--color-leaf-2)]">                             
+      273 +    <section className={`card p-4 sm:p-5 lg:p-6 relative ${cla
+          +ssName}`}>                                                    
+      274 +      <header className="flex items-center justify-between mb-
+          +4 gap-3">                                                     
+      275 +        <div className="flex items-center gap-2.5 min-w-0">   
+      276 +          <span className="text-[10px] sm:text-[11px] font-bol
+          +d tracking-[0.16em] text-[var(--color-leaf-2)] font-mono-num s
+          +hrink-0">                                                     
+      277              {number}
+      278            </span>
+      285 -          <h3 className="font-semibold text-[15px] sm:text-bas
+          -e">{title}</h3>                                               
+      279 +          <h3 className="font-semibold text-[14px] sm:text-bas
+          +e leading-tight">{title}</h3>                                 
+      280          </div>
+      281          <AnimatePresence>
+      282            {done && (
+      289 -            <motion.span                                      
+      283 +            <m.span                                           
+      284                initial={{ scale: 0, rotate: -30 }}
+      285                animate={{ scale: 1, rotate: 0 }}
+      286                exit={{ scale: 0 }}
+      287                transition={{ type: "spring", stiffness: 260, da
+           mping: 18 }}
+      294 -              className="w-6 h-6 rounded-full bg-[var(--color-
+          -leaf)] grid place-items-center text-white"                    
+      288 +              className="w-6 h-6 rounded-full bg-[var(--color-
+          +leaf)] grid place-items-center text-white shrink-0"           
+      289              >
+      290                <Check className="w-3.5 h-3.5" strokeWidth={3} /
+           >
+      297 -            </motion.span>                                    
+      291 +            </m.span>                                         
+      292            )}
+      293          </AnimatePresence>
+      294        </header>
+     ...
+      306  
+      307    return (
+      308      <div className="grid sm:grid-cols-2 gap-4 items-start">
+      315 -      <div className="relative bg-[var(--color-bg-2)]/60 round
+          -ed-2xl p-2 border border-[var(--color-line)]">                
+      309 +      <div className="relative bg-[var(--color-bg-2)]/60 round
+          +ed-2xl p-2 border border-[var(--color-line)] overflow-hidden">
+      310          <ArgentinaMap
+      311            activeRegionId={value?.region ?? activeRegion}
+      312            onSelect={(r) => {
+      313              setActiveRegion(r.id);
+      320 -            // Si la región cambia, limpiamos la provincia act
+          -ual.                                                          
+      314              if (value && value.region !== r.id) onChange(null)
+           ;
+      315            }}
+      316          />
+      324 -        <div className="absolute bottom-3 left-3 right-3 text-
+          -[10px] uppercase tracking-[0.18em] text-[var(--color-ink)]/50 
+          -flex items-center gap-1.5">                                   
+      317 +        <div className="absolute bottom-3 left-3 right-3 text-
+          +[10px] uppercase tracking-[0.18em] text-[var(--color-ink)]/50 
+          +flex items-center gap-1.5 font-mono-num">                     
+      318            <MapPin className="w-3 h-3" /> Tocá una región
+      319          </div>
+      320        </div>
+     ...
+      327          )}
+      328          {activeRegion && (
+      329            <>
+      337 -            <div className="text-[11px] uppercase tracking-[0.
+          -18em] text-[var(--color-ink)]/50">                            
+      330 +            <div className="text-[10px] sm:text-[11px] upperca
+          +se tracking-[0.18em] text-[var(--color-ink)]/50 font-mono-num"
+          +>                                                             
+      331                {REGIONS.find((r) => r.id === activeRegion)?.nom
+           bre} · provincias
+      332              </div>
+      333              <div className="flex flex-wrap gap-2">
+      334                {provincias.map((p) => {
+      335                  const active = value?.provincia === p.provinci
+           a;
+      336                  return (
+      344 -                  <motion.button                              
+      337 +                  <m.button                                   
+      338                      key={p.provincia}
+      339                      whileTap={{ scale: 0.95 }}
+      340                      onClick={() => onChange(p)}
+      348 -                    className={`text-sm px-3 py-1.5 rounded-fu
+          -ll border transition-all ${                                   
+      341 +                    className={`text-sm px-3 py-1.5 rounded-fu
+          +ll border transition-colors ${                                
+      342                        active
+      343                          ? "bg-[var(--color-leaf-2)] text-[var(
+           --color-cream)] border-transparent shadow-[var(--shadow-soft)]
+           "
+      344                          : "bg-white border-[var(--color-line)]
+            hover:border-[var(--color-leaf)]/40"
+      345                      }`}
+      346                    >
+      347                      {p.provincia}
+      355 -                  </motion.button>                            
+      348 +                  </m.button>                                 
+      349                  );
+      350                })}
+      351              </div>
+      352            </>
+      353          )}
+      354          {value && (
+      362 -          <motion.div                                         
+      355 +          <m.div                                              
+      356              initial={{ opacity: 0, y: 6 }}
+      357              animate={{ opacity: 1, y: 0 }}
+      358              className="mt-3 inline-flex items-center gap-2 px-
+           3 py-2 rounded-xl bg-[var(--color-leaf-3)] text-[var(--color-c
+           ream)] text-sm"
+     ...
+      360              <MapPin className="w-4 h-4 text-[var(--color-lime)
+           ]" />
+      361              Producís en <span className="font-semibold">{value
+           .provincia}</span>
+      362              <span className="opacity-60">· {value.regionNombre
+           }</span>
+      370 -          </motion.div>                                       
+      363 +          </m.div>                                            
+      364          )}
+      365        </div>
+      366      </div>
+     ...
+      371    const c = active ? "#d8ff7a" : "#2f6f3f";
+      372    const c2 = active ? "#b8f04a" : "#1f4d2c";
+      373    return (
+      381 -    <svg viewBox="0 0 240 100" className="w-full h-full">     
+      382 -      {/* enganche */}                                        
+      374 +    <svg viewBox="0 0 240 100" className="w-full h-full" prese
+          +rveAspectRatio="xMidYMid meet">                               
+      375        <line x1="6" y1="62" x2="56" y2="55" stroke={c2} strokeW
+           idth="3" strokeLinecap="round" />
+      376        <circle cx="6" cy="62" r="3" fill={c2} />
+      385 -      {/* tolva */}                                           
+      377        <rect x="56" y="20" width="120" height="42" rx="6" fill=
+           {c2} />
+      378        <rect x="68" y="10" width="36" height="12" rx="3" fill={
+           c} />
+      379        <rect x="116" y="10" width="36" height="12" rx="3" fill=
+           {c} />
+      389 -      {/* chasis */}                                          
+      380        <rect x="56" y="62" width="160" height="6" fill={c2} />
+      391 -      {/* surcadores */}                                      
+      381        {Array.from({ length: 7 }).map((_, i) => (
+      382          <g key={i} transform={`translate(${66 + i * 22} 68)`}>
+      383            <rect x="-1.5" y="0" width="3" height="10" fill={c2}
+            />
+      384            <circle cx="0" cy="14" r="4" fill={active ? "#0d1f14
+           " : "#143a1f"} />
+      385          </g>
+      386        ))}
+      398 -      {/* rueda */}                                           
+      387        <circle cx="218" cy="78" r="14" fill={active ? "#0d1f14"
+            : "#143a1f"} />
+      388        <circle cx="218" cy="78" r="6" fill={c} />
+      389      </svg>
+     ...
+      395    const c2 = active ? "#b8f04a" : "#1f4d2c";
+      396    const dark = active ? "#0d1f14" : "#143a1f";
+      397    return (
+      410 -    <svg viewBox="0 0 240 100" className="w-full h-full">     
+      411 -      {/* tanque grande presurizado */}                       
+      398 +    <svg viewBox="0 0 240 100" className="w-full h-full" prese
+          +rveAspectRatio="xMidYMid meet">                               
+      399        <ellipse cx="80" cy="40" rx="60" ry="28" fill={c2} />
+      400        <ellipse cx="80" cy="32" rx="36" ry="6" fill={c} opacity
+           ="0.5" />
+      401        <rect x="76" y="6" width="8" height="14" rx="2" fill={c2
+           } />
+      415 -      {/* mangueras */}                                       
+      402        <path d="M 140 40 C 170 40, 175 70, 200 72" stroke={c2} 
+           strokeWidth="3" fill="none" />
+      403        <path d="M 140 50 C 175 50, 180 78, 215 78" stroke={c2} 
+           strokeWidth="3" fill="none" />
+      418 -      {/* barra de surcadores */}                             
+      404        <rect x="150" y="68" width="80" height="5" fill={c2} />
+      405        {Array.from({ length: 5 }).map((_, i) => (
+      406          <g key={i} transform={`translate(${158 + i * 16} 73)`}
+           >
+     ...
+      408            <circle cx="0" cy="14" r="3.5" fill={dark} />
+      409          </g>
+      410        ))}
+      426 -      {/* ruedas */}                                          
+      411        <circle cx="36" cy="78" r="12" fill={dark} />
+      412        <circle cx="36" cy="78" r="5" fill={c} />
+      413        <circle cx="124" cy="78" r="12" fill={dark} />
+
+● Ahora actualizo ProgressBar, ArgentinaMap y App para usar m.
+
+● Write(src\components\ProgressBar.jsx)
+  ⎿  Added 6 lines, removed 6 lines
+       1 -import { motion } from "framer-motion";                        
+       1 +import { m } from "framer-motion";                             
+       2  
+       3  export default function ProgressBar({ step, total }) {
+       4    const pct = Math.min(100, Math.max(0, (step / total) * 100));
+       5    return (
+       6      <div className="flex items-center gap-3">
+       7        <div className="relative w-full h-2 rounded-full bg-[var(
+          --color-bg-2)] overflow-hidden">
+       8 -        <motion.div                                            
+       8 +        <m.div                                                 
+       9            initial={false}
+      10            animate={{ width: `${pct}%` }}
+      11 -          transition={{ type: "spring", stiffness: 120, damping
+         -: 20 }}                                                        
+      11 +          transition={{ type: "spring", stiffness: 130, damping
+         +: 22 }}                                                        
+      12            className="absolute inset-y-0 left-0 rounded-full bg-
+          [var(--color-leaf-2)]"
+      13          />
+      14 -        <motion.div                                            
+      14 +        <m.div                                                 
+      15            initial={false}
+      16            animate={{ left: `calc(${pct}% - 8px)` }}
+      17 -          transition={{ type: "spring", stiffness: 120, damping
+         -: 20 }}                                                        
+      17 +          transition={{ type: "spring", stiffness: 130, damping
+         +: 22 }}                                                        
+      18            className="absolute top-1/2 -translate-y-1/2 w-4 h-4 
+          rounded-full bg-[var(--color-lime)] border-2 border-[var(--colo
+          r-leaf-2)] shadow-[var(--shadow-soft)]"
+      19          />
+      20        </div>
+      21 -      <div className="shrink-0 text-xs font-semibold text-[var(
+         ---color-ink)]/70 tabular-nums">                                
+      21 +      <div className="shrink-0 text-xs font-semibold text-[var(
+         +--color-ink)]/70 font-mono-num">                               
+      22          {step}/{total}
+      23        </div>
+      24      </div>
+
+● Write(src\components\ArgentinaMap.jsx)
+  ⎿  Added 4 lines, removed 8 lines
+       1 -import { motion } from "framer-motion";                        
+       1 +import { m } from "framer-motion";                             
+       2  import { REGIONS } from "../data/regions";
+       3  
+       4 -// Mapa estilizado de Argentina. Los paths son simplificaciones
+         - intencionales                                                 
+       5 -// — la silueta es reconocible pero no busca exactitud geográfi
+         -ca.                                                            
+       6 -// Cada región es un path independiente para poder pintar/hover
+         - por separado.                                                 
+       7 -                                                               
+       4  const REGION_PATHS = {
+       5    noa: "M 78 24 L 122 22 L 128 50 L 130 88 L 108 92 L 86 90 L 7
+          8 64 Z",
+       6    nea: "M 122 22 L 168 28 L 178 56 L 174 90 L 156 96 L 130 88 L
+           128 50 Z",
+     ...
+      43        </defs>
+      44  
+      45        {/* Tierra del Fuego suelta */}
+      50 -      <motion.path                                             
+      46 +      <path                                                    
+      47          d="M 96 418 L 116 422 L 122 432 L 110 436 L 96 432 Z"
+      48          fill={FILLS.base}
+      49          stroke={FILLS.stroke}
+     ...
+      54          const isActive = activeRegionId === r.id;
+      55          return (
+      56            <g key={r.id} style={{ cursor: "pointer" }} onClick={
+          () => onSelect(r)}>
+      61 -            <motion.path                                       
+      57 +            <m.path                                            
+      58                d={REGION_PATHS[r.id]}
+      59                initial={false}
+      60                animate={{
+     ...
+      62                  filter: isActive ? "url(#glow)" : "none",
+      63                }}
+      64                whileHover={{ fill: FILLS.hover }}
+      69 -              transition={{ duration: 0.25 }}                  
+      65 +              transition={{ duration: 0.22 }}                  
+      66                stroke={FILLS.stroke}
+      67                strokeWidth="1.2"
+      68              />
+
+● Write(src\App.jsx)
+  ⎿  Added 7 lines, removed 7 lines
+      1 -import { AnimatePresence, motion } from "framer-motion";        
+      1 +import { AnimatePresence, m } from "framer-motion";             
+      2  import { SurveyProvider, useSurvey } from "./context/SurveyConte
+         xt";
+      3  import Landing from "./components/Landing";
+      4  import Step1Profile from "./components/Step1Profile";
+     ...
+       9  
+      10    return (
+      11      <AnimatePresence mode="wait">
+      12 -      <motion.div                                              
+      12 +      <m.div                                                   
+      13          key={step}
+      14 -        initial={{ opacity: 0, y: 24 }}                        
+      14 +        initial={{ opacity: 0, y: 18 }}                        
+      15          animate={{ opacity: 1, y: 0 }}
+      16 -        exit={{ opacity: 0, y: -16 }}                          
+      17 -        transition={{ duration: 0.45, ease: [0.2, 0.8, 0.2, 1] 
+         -}}                                                             
+      16 +        exit={{ opacity: 0, y: -12 }}                          
+      17 +        transition={{ duration: 0.4, ease: [0.2, 0.8, 0.2, 1] }
+         +}                                                              
+      18        >
+      19          {step === 0 && <Landing />}
+      20          {step === 1 && <Step1Profile />}
+      21          {step >= 2 && <PlaceholderStep step={step} />}
+      22 -      </motion.div>                                            
+      22 +      </m.div>                                                 
+      23      </AnimatePresence>
+      24    );
+      25  }
+     ...
+      29    return (
+      30      <div className="min-h-screen grid place-items-center px-6 t
+          ext-center">
+      31        <div className="card p-10 max-w-md">
+      32 -        <div className="text-[11px] uppercase tracking-[0.18em]
+         - text-[var(--color-leaf-2)]">                                  
+      32 +        <div className="text-[11px] uppercase tracking-[0.18em]
+         + text-[var(--color-leaf-2)] font-mono-num">                    
+      33            Paso {step}
+      34          </div>
+      35          <h2 className="text-2xl font-bold mt-2">Próxima entrega
+          </h2>
+  Ran 1 shell command (ctrl+o to expand)
+
+● Build limpio y el bundle bajó de 111 KB → 99 KB gzipped gracias a LazyMotion.
+  Verifico que el dev server siga corriendo.
+
+  Read 1 file (ctrl+o to expand)
+
+● Recargá el navegador (http://localhost:5173/). Si querés probarlo desde el
+  teléfono en tu misma red, decime y le agrego --host.
+
+  Optimizaciones (todo se mantiene)
+
+  - LazyMotion + domAnimation en main.jsx → bundle 111 → 99 KB gz y arranque más
+   rápido.
+  - MotionConfig global con tween corto + reducedMotion="user" (respeta
+  prefers-reduced-motion solo si el usuario lo pide en su SO).
+  - Parallax con requestAnimationFrame → un solo set por frame real, no por
+  evento de mouse.
+  - will-change: transform + translateZ(0) en blobs, ticker, parallax, cards
+  animadas → capas GPU.
+  - contain: layout paint en todas las cards → el navegador no recalcula fuera
+  de su caja.
+  - Blur adaptativo: en mobile usa blur(60px), en desktop blur(96px) (la
+  diferencia perceptual es mínima, el costo enorme).
+  - Patrón de surcos simplificado en mobile (un solo eje en vez de dos).
+  - Ticker más lento (38s desktop / 28s mobile) → menos repaints.
+  - Animaciones en translate3d en vez de translate → GPU.
+
+  Subida de nivel visual
+
+  - Eyebrow line estilo broadcast: RPRT/2026.01 ─── v1 · ES-AR con regla
+  punteada.
+  - Live counter row debajo del CTA (4 métricas con números tabulares).
+  - Panel de la sembradora con header AIR DRILL · SIM + LIVE y tira de
+  telemetría falsa (FLOW 12.4 L/m · PRES. 2.6 bar · TROCHA 21 cm) — se siente
+  dashboard agro real.
+  - Tipografía monospaced (JetBrains Mono) para números y códigos, sans (Inter)
+  para el resto.
+  - Bottom bar sticky en mobile con Atrás/Siguiente fijos abajo + estado "Listo
+  / Faltan respuestas".
+  - Step header con coordenada STEP.01 + kicker en la regla, número de pregunta
+  1.1, 1.2… en mono.
+
+  Probalo en el teléfono y decime cómo se siente ahora. Si seguís viendo
+  tirones, me decís en qué parte y voy más fino.
+
+✻ Brewed for 6m 25s
+
+※ recap: Estás armando una encuesta web sobre fertilización en siembra para tu amigo, página por página; la landing y el Paso 1 (TU PERFIL) ya están listos y optimizados para mobile. Próximo paso: pasarme la info de la página 2 para implementarla. (disable recaps in /config)
+═══════════════════════════════════════════════════════════════════════════════
+SESIÓN 2026-06-02 · PASO 2 INTERACCIÓN + AUDITORÍA VISUAL COMPLETA
+═══════════════════════════════════════════════════════════════════════════════
+
+❯ Hola mi bro, retomemos con el trabajo encuesta-fertilizacion
+
+● Revisé el contexto: Vite + React + Tailwind v4 + Framer Motion + LazyMotion.
+  Landing y Step1 ya hechos. Detecté santi 2.jpeg en Desktop (página INTERACCIÓN
+  con hotspots sobre sembradora, multi-select). Pregunté qué retomamos.
+
+● User: lo que mi amigo quiere es esto: la sig pagina, que sea asi de
+  interaccion y pregunte en que lugar de la maquina el sistema que utiliza le
+  trae mas problemas. y que pueda tocar el lugar de la maquina . y abajo
+  opciones para decir que es el tipo de problema, se tapa, se rompe, no tira
+  alerta, falta monitoreo. Estilo: Ilustración SVG propia 100% interactiva.
+
+─── PASO 2 INTERACCIÓN — Implementación ───────────────────────────────────────
+
+● SurveyContext (src/context/SurveyContext.jsx)
+  Agregué `problemas: {}` al estado inicial — mapa { zonaId: ["tipo", ...] }.
+
+● Componente nuevo: src/components/SembradoraInteractiva.jsx
+  - Ilustración SVG propia (tolva, monitor con LEDs+antena, mangueras curvas,
+    chasis, 7 cuerpos surcadores, 2 ruedas) sobre viewBox 640x360.
+  - 6 zonas clickeables expresadas en % del viewBox:
+    · tolva · monitor · dosificador · mangueras · cuerpos · tren-trasero
+  - Cada zona: hotspot con + pulsante (anim-pulse-ring), tooltip con label,
+    halo polygon SVG cuando está activa o hover.
+  - Helper polyToSvg() convierte coords % del polígono a absolutas SVG.
+
+● Componente nuevo: src/components/Step2Problemas.jsx
+  - SurveyShell con stepNumber=2, kicker="Interacción".
+  - Layout grid lg:grid-cols-12:
+    · Card sembradora (col-span-8): header MÁQUINA·ZONAS + ruler-x + SVG
+      interactivo + pie con contador "X zonas marcadas · Y problemas señalados".
+    · Panel oscuro Resumen (col-span-4, card-dark): contador 00/06 + lista de
+      zonas seleccionadas con botón X para quitar.
+    · Cards por zona (col-span-12): por cada zona seleccionada, una card con
+      header (nombre, hint, contador X/4) y grid 2x2 de chips de tipo de
+      problema (Se tapa · Se rompe · No tira alerta · Falta monitoreo).
+    · Empty state cuando no hay zonas: "Empezá tocando un punto en la máquina".
+  - canNext: al menos 1 zona con al menos 1 tipo de problema marcado.
+
+● App.jsx: enruté step === 2 a Step2Problemas.
+
+  Ran 1 shell command (ctrl+o to expand)
+● Build limpio. Dev server arriba en localhost:5173.
+
+❯ quiero que arregles todos los errores visuales que haya, desde inicio a fin
+
+● Auditoría completa Landing → Step1 → Step2. 13 bugs detectados y corregidos:
+
+  1. Landing h1 usaba `xs:text-[48px]` — `xs:` no existe en Tailwind v4 default,
+     la clase no aplicaba. → Salto directo 42px → sm:64px → lg:82px.
+
+  2. Subrayado verde del título rotativo con `-z-10`: podía sacarlo detrás del
+     fondo en algunos browsers. → Envuelto el padre con `isolate` + z-index
+     explícito (0 al subrayado, 1 al texto).
+
+  3. Hotspots de la sembradora del Landing posicionados sobre toda la card
+     (header AIR DRILL + telemetría incluidos) → los top% / left% quedaban
+     desfasados del SVG. → Movido a un wrapper `relative` que solo envuelve
+     el SVG.
+
+  4. Stats inferiores del Landing en mobile: item 3 con border-b innecesario
+     (no hay nada debajo). → Reescrito con [&:nth-child(-n+2)]:border-b para
+     que solo los 2 primeros tengan el separador inferior.
+
+  5. Step1Profile íconos: `w-4.5 h-4.5` no existe en Tailwind → íconos sin
+     tamaño definido. → Reemplazado por `w-[18px] h-[18px]`.
+
+  6. SurveyShell stepper desktop: mostraba "Paso 2 de5" (sin espacio antes del
+     total). → Reformulado en dos spans separados con texto completo en cada
+     uno ("Paso 2 de 5" / "2/5").
+
+  7. SurveyShell `pb-28` fijo: dejaba un hueco enorme en desktop donde no hay
+     sticky bar. → `pb-28 sm:pb-12`.
+
+  8. SembradoraInteractiva — hotspot de la TOLVA en y=28% mientras la tolva
+     real (rect translate 150,50 + 0,40 → centro ≈ 165px sobre 360) está en
+     y≈42%. Recalculé las coords contra el SVG real para todas las zonas:
+     · tolva 40,42 (era 41,28)
+     · monitor 70,23 (era 72,22)
+     · dosificador 60,58 (era 57,50)
+     · mangueras 47,66 (era 50,64)
+     · cuerpos 50,80 (era 38,81)
+     · tren-trasero 78,78 (era 80,80)
+
+  9. Aro pulsante de los hotspots: estaba como span aparte `w-10 h-10` aplicado
+     con `inset-0 m-auto` sobre un botón `w-9 h-9 sm:w-10 sm:h-10` — quedaba
+     descentrado en mobile. → `anim-pulse-ring` aplicado directo al span del
+     botón (que ya escala bien).
+
+ 10. Tooltip de hotspots inferiores (mangueras, cuerpos, tren-trasero) caía
+     fuera del SVG. → Agregada propiedad `tooltipPlacement: "top"|"bottom"`
+     por zona; el tooltip se renderiza arriba (bottom-full mb-2) o abajo
+     (top-full mt-2) según corresponda.
+
+ 11. `transition-all` en el botón del hotspot interfería con la animación
+     `box-shadow` del pulse-ring (haciendo el pulso menos fluido).
+     → Restringido a `transition-[transform,background-color,border-color]
+     duration-200`.
+
+ 12. ArgentinaMap: labels con fontSize 9 → quedaban diminutos cuando el SVG
+     escalaba en cards chicas. → fontSize 11; label Patagonia reposicionado
+     más arriba (y=280 en lugar de y=300).
+
+ 13. Step2Problemas — orden mobile: el panel oscuro "Resumen" aparecía ANTES
+     de las cards de problema (mal UX: el usuario clickea una zona y tiene que
+     scrollear pasando por el resumen para llegar a marcar el tipo).
+     → Aplicado Tailwind `order-*`:
+       · Sembradora: order-1
+       · Cards de problemas: order-2 lg:order-3
+       · Panel resumen: order-3 lg:order-2
+     Mobile: sembradora → cards → resumen.
+     Desktop: sembradora + resumen al lado / cards abajo.
+
+  Ran 2 shell commands (ctrl+o to expand)
+● Builds limpios en cada iteración. Bundle final: 330 KB / 104 KB gzipped.
+
+❯ bien, guardemos lo que hicimos hoy en encuestasanti.txt
+

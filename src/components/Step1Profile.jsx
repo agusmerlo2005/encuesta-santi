@@ -161,7 +161,7 @@ export default function Step1Profile() {
                           : "bg-[var(--color-bg-2)] text-[var(--color-leaf-2)]"
                       }`}
                     >
-                      <Icon className="w-4.5 h-4.5" />
+                      <Icon className="w-[18px] h-[18px]" />
                     </div>
                     <div className="min-w-0">
                       <div className="font-semibold text-sm leading-tight">{t.label}</div>

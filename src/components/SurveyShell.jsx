@@ -15,7 +15,7 @@ export default function SurveyShell({ stepNumber, kicker, title, subtitle, canNe
       <div className="absolute inset-0 bg-surcos opacity-50" />
       <div className="blob -top-40 -right-40 w-[70vw] max-w-[520px] aspect-square bg-[var(--color-lime)] opacity-25" />
 
-      <div className="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pt-5 sm:pt-7 pb-28">
+      <div className="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pt-5 sm:pt-7 pb-28 sm:pb-12">
         {/* Top bar */}
         <header className="flex items-center justify-between gap-4 mb-5 sm:mb-6">
           <div className="flex items-center gap-3 min-w-0">
@@ -28,7 +28,8 @@ export default function SurveyShell({ stepNumber, kicker, title, subtitle, canNe
             </div>
           </div>
           <div className="text-[10px] sm:text-xs text-[var(--color-ink)]/55 font-mono-num shrink-0">
-            <span className="hidden sm:inline">Paso </span>{stepNumber}<span className="hidden sm:inline"> de</span><span className="sm:hidden">/</span>{TOTAL_STEPS}
+            <span className="hidden sm:inline">Paso {stepNumber} de {TOTAL_STEPS}</span>
+            <span className="sm:hidden">{stepNumber}/{TOTAL_STEPS}</span>
           </div>
         </header>
 

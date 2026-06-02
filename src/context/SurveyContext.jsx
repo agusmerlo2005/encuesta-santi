@@ -11,6 +11,9 @@ const INITIAL = {
   tipoFertilizacion: null,// "liquida" | "solida" | "ambas" | "no-usa"
   sembradora: null,       // "tiro-de-punta" | "air-drill"
   modoFertilizacion: null,// "en-sembradora" | "al-voleo" | "presiembra" | "servicio-contratado" | "combinado"
+  // Step 2 - INTERACCIÓN: en qué zona de la máquina hay problemas y de qué tipo.
+  // Forma: { [zonaId]: ["se-tapa", "se-rompe", ...] }
+  problemas: {},
 };
 
 export function SurveyProvider({ children }) {

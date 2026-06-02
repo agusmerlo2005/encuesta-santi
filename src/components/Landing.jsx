@@ -122,7 +122,7 @@ export default function Landing() {
             Tu campo · tu experiencia · nuestro futuro
           </m.div>
 
-          <h1 className="h-hero text-[40px] xs:text-[48px] sm:text-[64px] lg:text-[82px] text-balance">
+          <h1 className="h-hero text-[42px] sm:text-[64px] lg:text-[82px] text-balance">
             <m.span
               initial={{ opacity: 0, y: 22 }}
               animate={{ opacity: 1, y: 0 }}
@@ -139,25 +139,26 @@ export default function Landing() {
             >
               el futuro de la
             </m.span>
-            <span className="block relative">
+            <span className="block relative isolate">
+              <m.span
+                aria-hidden
+                className="absolute left-0 right-0 bottom-1 sm:bottom-2 h-[10px] sm:h-[14px] rounded-full bg-[var(--color-lime)]"
+                style={{ transformOrigin: "left", zIndex: 0 }}
+                initial={{ scaleX: 0 }}
+                animate={{ scaleX: 1 }}
+                transition={{ duration: 0.75, delay: 0.35 }}
+              />
               <m.span
                 key={wordIdx}
                 initial={{ y: 44, opacity: 0 }}
                 animate={{ y: 0, opacity: 1 }}
                 exit={{ y: -44, opacity: 0 }}
                 transition={{ type: "spring", stiffness: 90, damping: 14 }}
-                className="inline-block text-[var(--color-leaf)] gpu"
+                className="relative inline-block text-[var(--color-leaf)] gpu"
+                style={{ zIndex: 1 }}
               >
                 {ROTATE_WORDS[wordIdx]}
               </m.span>
-              <m.span
-                aria-hidden
-                className="absolute left-0 right-0 -bottom-1 sm:-bottom-2 h-[8px] sm:h-[10px] rounded-full bg-[var(--color-lime)] -z-10"
-                initial={{ scaleX: 0 }}
-                animate={{ scaleX: 1 }}
-                transition={{ duration: 0.75, delay: 0.35 }}
-                style={{ transformOrigin: "left" }}
-              />
             </span>
             <m.span
               initial={{ opacity: 0, y: 22 }}
@@ -234,13 +235,14 @@ export default function Landing() {
             </div>
             <div className="ruler-x mb-2 opacity-50" />
 
-            <SembradoraSVG className="w-full h-auto mt-2" />
-
-            {/* hotspots sobre la sembradora */}
-            <div className="absolute inset-0 pointer-events-none">
-              <Hotspot top="46%" left="34%" label="Tolva" />
-              <Hotspot top="66%" left="52%" label="Surcadores" />
-              <Hotspot top="80%" left="80%" label="Trocha" />
+            <div className="relative mt-2">
+              <SembradoraSVG className="w-full h-auto" />
+              {/* hotspots sobre la sembradora */}
+              <div className="absolute inset-0 pointer-events-none">
+                <Hotspot top="55%" left="40%" label="Tolva" />
+                <Hotspot top="78%" left="50%" label="Surcadores" />
+                <Hotspot top="80%" left="80%" label="Trocha" />
+              </div>
             </div>
 
             {/* tira inferior con telemetría falsa */}
@@ -290,7 +292,7 @@ export default function Landing() {
                 initial={{ opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.65 + i * 0.07, duration: 0.45 }}
-                className="p-4 sm:p-5 flex items-start gap-3 border-b lg:border-b-0 border-[var(--color-line)] last:border-b-0 [&:nth-child(odd)]:border-r lg:[&:nth-child(odd)]:border-r-0"
+                className="p-4 sm:p-5 flex items-start gap-3 border-[var(--color-line)] [&:nth-child(-n+2)]:border-b [&:nth-child(odd)]:border-r lg:[&:nth-child(-n+2)]:border-b-0 lg:[&:nth-child(odd)]:border-r-0"
               >
                 <div className="shrink-0 w-10 h-10 rounded-xl bg-[var(--color-bg-2)] text-[var(--color-leaf-2)] grid place-items-center">
                   <Icon className="w-5 h-5" />

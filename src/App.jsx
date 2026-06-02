@@ -2,6 +2,7 @@ import { AnimatePresence, m } from "framer-motion";
 import { SurveyProvider, useSurvey } from "./context/SurveyContext";
 import Landing from "./components/Landing";
 import Step1Profile from "./components/Step1Profile";
+import Step2Problemas from "./components/Step2Problemas";
 import "./App.css";
 
 function StepRouter() {
@@ -18,7 +19,8 @@ function StepRouter() {
       >
         {step === 0 && <Landing />}
         {step === 1 && <Step1Profile />}
-        {step >= 2 && <PlaceholderStep step={step} />}
+        {step === 2 && <Step2Problemas />}
+        {step >= 3 && <PlaceholderStep step={step} />}
       </m.div>
     </AnimatePresence>
   );

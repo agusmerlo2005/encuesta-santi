@@ -19,10 +19,10 @@ const FILLS = {
 
 const LABEL_POS = {
   noa: { x: 100, y: 60 },
-  nea: { x: 150, y: 60 },
+  nea: { x: 150, y: 62 },
   cuyo: { x: 90, y: 140 },
-  pampa: { x: 145, y: 145 },
-  patagonia: { x: 95, y: 300 },
+  pampa: { x: 145, y: 148 },
+  patagonia: { x: 100, y: 280 },
 };
 
 export default function ArgentinaMap({ activeRegionId, onSelect }) {
@@ -72,10 +72,10 @@ export default function ArgentinaMap({ activeRegionId, onSelect }) {
               textAnchor="middle"
               className="pointer-events-none select-none"
               style={{
-                fontSize: 9,
+                fontSize: 11,
                 fontWeight: 700,
                 letterSpacing: 0.5,
-                fill: isActive ? "var(--color-cream)" : "rgba(13,31,20,0.55)",
+                fill: isActive ? "var(--color-cream)" : "rgba(13,31,20,0.6)",
               }}
             >
               {r.nombre.toUpperCase()}
