@@ -17,23 +17,26 @@ function polyToSvg(poly) {
 // Zonas clickeables sobre la sembradora. Coords expresadas como % del SVG
 // (viewBox 640x360) para que tanto el overlay HTML como los halos SVG escalen.
 // `tooltipPlacement`: "top" cuando el hotspot está abajo y el tooltip se saldría.
+// Distribución: 2 arriba (tolva izq, monitor der), 1 medio (dosificador der),
+// 1 abajo izq (mangueras), 2 abajo (cuerpos centro-der, tren-trasero der).
+// Separación mínima ≥ 22% para que en mobile los círculos no se toquen.
 export const ZONAS = [
   {
     id: "tolva",
     label: "Tolva / tanque",
     hint: "Carga de fertilizante",
-    x: 40,
-    y: 42,
-    poly: "23,12 58,12 58,54 23,54",
+    x: 28,
+    y: 38,
+    poly: "10,12 48,12 48,52 10,52",
     tooltipPlacement: "bottom",
   },
   {
     id: "monitor",
     label: "Monitor / sensores",
     hint: "Electrónica y alertas",
-    x: 70,
-    y: 23,
-    poly: "63,12 78,12 78,34 63,34",
+    x: 75,
+    y: 22,
+    poly: "62,10 88,10 88,36 62,36",
     tooltipPlacement: "bottom",
   },
   {
@@ -41,17 +44,17 @@ export const ZONAS = [
     label: "Dosificador",
     hint: "Control de caudal",
     x: 60,
-    y: 58,
-    poly: "55,52 67,52 67,64 55,64",
+    y: 55,
+    poly: "52,46 70,46 70,62 52,62",
     tooltipPlacement: "bottom",
   },
   {
     id: "mangueras",
     label: "Mangueras",
     hint: "Distribución neumática",
-    x: 47,
-    y: 66,
-    poly: "30,60 64,60 64,72 30,72",
+    x: 28,
+    y: 74,
+    poly: "10,62 48,62 48,82 10,82",
     tooltipPlacement: "top",
   },
   {
@@ -59,17 +62,17 @@ export const ZONAS = [
     label: "Cuerpos / surcadores",
     hint: "Apertura de surco",
     x: 50,
-    y: 80,
-    poly: "22,73 78,73 78,92 22,92",
+    y: 90,
+    poly: "28,82 70,82 70,98 28,98",
     tooltipPlacement: "top",
   },
   {
     id: "tren-trasero",
     label: "Tren trasero",
     hint: "Ruedas, eje y trocha",
-    x: 78,
+    x: 82,
     y: 78,
-    poly: "70,68 88,68 88,93 70,93",
+    poly: "72,68 94,68 94,92 72,92",
     tooltipPlacement: "top",
   },
 ];
@@ -227,18 +230,18 @@ export default function SembradoraInteractiva({
               aria-pressed={active}
             >
               <span
-                className={`relative grid place-items-center w-9 h-9 sm:w-10 sm:h-10 rounded-full border-2 transition-[transform,background-color,border-color] duration-200 ${
+                className={`relative grid place-items-center w-8 h-8 sm:w-10 sm:h-10 lg:w-11 lg:h-11 rounded-full border-2 transition-[transform,background-color,border-color] duration-200 ${
                   active
                     ? "bg-[var(--color-lime)] text-[var(--color-ink)] border-[var(--color-lime)] shadow-[0_8px_24px_-6px_rgba(184,240,74,0.7)]"
                     : "bg-white text-[var(--color-ink)] border-[var(--color-leaf-2)] group-hover:scale-110 anim-pulse-ring"
                 }`}
               >
                 {active ? (
-                  <svg viewBox="0 0 24 24" className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
+                  <svg viewBox="0 0 24 24" className="w-3.5 h-3.5 sm:w-4 sm:h-4" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
                     <polyline points="20 6 9 17 4 12" />
                   </svg>
                 ) : (
-                  <span className="text-lg font-bold leading-none">+</span>
+                  <span className="text-base sm:text-lg font-black leading-none">+</span>
                 )}
               </span>
               {/* tooltip que aparece al hover/focus (arriba o abajo según hotspot) */}
