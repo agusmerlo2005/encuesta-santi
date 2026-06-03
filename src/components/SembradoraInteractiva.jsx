@@ -14,70 +14,184 @@ function polyToSvg(poly) {
     .join(" ");
 }
 
-// Zonas clickeables sobre la sembradora. Coords expresadas como % del SVG
-// (viewBox 640x360) para que tanto el overlay HTML como los halos SVG escalen.
-// `tooltipPlacement`: "top" cuando el hotspot está abajo y el tooltip se saldría.
-// Distribución: 2 arriba (tolva izq, monitor der), 1 medio (dosificador der),
-// 1 abajo izq (mangueras), 2 abajo (cuerpos centro-der, tren-trasero der).
-// Separación mínima ≥ 22% para que en mobile los círculos no se toquen.
+// 4 zonas clickeables sobre la sembradora. Coords en % del SVG (viewBox 640x360)
+// para que el overlay HTML y los halos SVG escalen juntos.
+// Las posiciones funcionan para ambos dibujos (tiro de punta y air drill).
 export const ZONAS = [
   {
     id: "tolva",
-    label: "Tolva / tanque",
-    hint: "Carga de fertilizante",
-    x: 28,
-    y: 38,
-    poly: "10,12 48,12 48,52 10,52",
+    label: "Tolva",
+    hint: "Carga de producto",
+    x: 38,
+    y: 32,
+    poly: "16,16 60,16 60,50 16,50",
     tooltipPlacement: "bottom",
   },
   {
-    id: "monitor",
-    label: "Monitor / sensores",
+    id: "monitoreo",
+    label: "Monitoreo",
     hint: "Electrónica y alertas",
-    x: 75,
+    x: 73,
     y: 22,
     poly: "62,10 88,10 88,36 62,36",
     tooltipPlacement: "bottom",
   },
   {
-    id: "dosificador",
-    label: "Dosificador",
-    hint: "Control de caudal",
-    x: 60,
-    y: 55,
-    poly: "52,46 70,46 70,62 52,62",
-    tooltipPlacement: "bottom",
-  },
-  {
     id: "mangueras",
     label: "Mangueras",
-    hint: "Distribución neumática",
-    x: 28,
-    y: 74,
-    poly: "10,62 48,62 48,82 10,82",
+    hint: "Semilla / fertilizante",
+    x: 36,
+    y: 62,
+    poly: "14,52 56,52 56,72 14,72",
     tooltipPlacement: "top",
   },
   {
     id: "cuerpos",
-    label: "Cuerpos / surcadores",
+    label: "Cuerpos de siembra",
     hint: "Apertura de surco",
-    x: 50,
-    y: 90,
-    poly: "28,82 70,82 70,98 28,98",
-    tooltipPlacement: "top",
-  },
-  {
-    id: "tren-trasero",
-    label: "Tren trasero",
-    hint: "Ruedas, eje y trocha",
-    x: 82,
-    y: 78,
-    poly: "72,68 94,68 94,92 72,92",
+    x: 52,
+    y: 88,
+    poly: "28,80 76,80 76,98 28,98",
     tooltipPlacement: "top",
   },
 ];
 
+/* ---------- dibujos de la máquina ---------- */
+
+function AirDrillBody() {
+  return (
+    <g>
+      {/* lanza */}
+      <path d="M50 230 L150 215" stroke="url(#frame2)" strokeWidth="6" strokeLinecap="round" />
+      <circle cx="50" cy="230" r="6" fill="#0d1f14" />
+
+      {/* tolva / tanque presurizado */}
+      <g transform="translate(150 50)">
+        <rect x="0" y="40" width="220" height="150" rx="20" fill="url(#tank2)" />
+        <rect x="70" y="22" width="80" height="22" rx="10" fill="#1a3525" />
+        <rect x="92" y="6" width="36" height="22" rx="6" fill="#2f6f3f" />
+        <rect x="180" y="60" width="14" height="60" rx="3" fill="#b8f04a" opacity="0.85" />
+        {Array.from({ length: 6 }).map((_, i) => (
+          <circle key={i} cx={20 + i * 36} cy={50} r="2.5" fill="#b8f04a" opacity="0.5" />
+        ))}
+      </g>
+
+      {/* mangueras (distribución neumática) */}
+      <g stroke="#143a1f" strokeWidth="3" fill="none" opacity="0.75">
+        <path d="M 260 215 C 240 240, 220 245, 200 240" />
+        <path d="M 280 215 C 280 240, 270 250, 260 252" />
+        <path d="M 300 215 C 310 240, 320 248, 330 250" />
+        <path d="M 320 215 C 340 240, 360 250, 380 252" />
+        <path d="M 340 215 C 360 240, 380 248, 400 240" />
+      </g>
+
+      {/* chasis */}
+      <rect x="120" y="225" width="430" height="14" rx="4" fill="url(#frame2)" />
+
+      {/* cuerpos surcadores */}
+      {Array.from({ length: 7 }).map((_, i) => {
+        const x = 140 + i * 58;
+        return (
+          <g key={i} transform={`translate(${x} 240)`}>
+            <rect x="-3" y="0" width="6" height="22" fill="#1a3525" />
+            <circle cx="0" cy="32" r="12" fill="#0d1f14" />
+            <circle cx="0" cy="32" r="6" fill="#2f6f3f" />
+            <rect x="-10" y="44" width="20" height="6" rx="1" fill="#143a1f" />
+          </g>
+        );
+      })}
+
+      {/* ruedas */}
+      <Wheel cx={180} cy={280} />
+      <Wheel cx={500} cy={280} />
+    </g>
+  );
+}
+
+function TiroDePuntaBody() {
+  return (
+    <g>
+      {/* lanza de tiro frontal */}
+      <path d="M40 250 L150 232" stroke="url(#frame2)" strokeWidth="6" strokeLinecap="round" />
+      <circle cx="40" cy="250" r="6" fill="#0d1f14" />
+
+      {/* tolvas de semilla (cajones sobre la barra) */}
+      {Array.from({ length: 4 }).map((_, i) => {
+        const x = 168 + i * 76;
+        return (
+          <g key={i} transform={`translate(${x} 70)`}>
+            {/* cajón troncocónico */}
+            <path d="M0 24 L52 24 L44 96 L8 96 Z" fill="url(#tank2)" />
+            <rect x="-2" y="14" width="56" height="14" rx="4" fill="#1a3525" />
+            <rect x="14" y="2" width="24" height="14" rx="4" fill="#2f6f3f" />
+            <line x1="40" y1="34" x2="40" y2="86" stroke="#b8f04a" strokeWidth="3" opacity="0.7" />
+          </g>
+        );
+      })}
+
+      {/* mangueras de bajada semilla/fertilizante */}
+      <g stroke="#143a1f" strokeWidth="3" fill="none" opacity="0.8">
+        {Array.from({ length: 6 }).map((_, i) => {
+          const x = 196 + i * 56;
+          return <path key={i} d={`M ${x} 168 C ${x - 6} 200, ${x + 6} 220, ${x} 244`} />;
+        })}
+      </g>
+
+      {/* barra porta-herramientas */}
+      <rect x="120" y="232" width="430" height="16" rx="4" fill="url(#frame2)" />
+
+      {/* cuerpos de siembra (doble disco) */}
+      {Array.from({ length: 6 }).map((_, i) => {
+        const x = 168 + i * 56;
+        return (
+          <g key={i} transform={`translate(${x} 248)`}>
+            <rect x="-4" y="0" width="8" height="20" fill="#1a3525" />
+            <circle cx="-6" cy="34" r="13" fill="#0d1f14" />
+            <circle cx="6" cy="34" r="13" fill="#0d1f14" />
+            <circle cx="-6" cy="34" r="5" fill="#2f6f3f" />
+            <circle cx="6" cy="34" r="5" fill="#2f6f3f" />
+          </g>
+        );
+      })}
+
+      {/* ruedas */}
+      <Wheel cx={150} cy={282} />
+      <Wheel cx={520} cy={282} />
+    </g>
+  );
+}
+
+function Wheel({ cx, cy }) {
+  return (
+    <g transform={`translate(${cx} ${cy})`}>
+      <circle r="38" fill="url(#wheel2)" />
+      <circle r="24" fill="#0d1f14" stroke="#2f6f3f" strokeWidth="3" />
+      {Array.from({ length: 8 }).map((_, i) => (
+        <line key={i} x1="0" y1="-22" x2="0" y2="22" stroke="#2f6f3f" strokeWidth="2" transform={`rotate(${i * 22.5})`} />
+      ))}
+    </g>
+  );
+}
+
+function MonitorBox() {
+  return (
+    <g transform="translate(420 60)">
+      <rect x="0" y="0" width="60" height="44" rx="6" fill="#143a1f" stroke="#2f6f3f" strokeWidth="2" />
+      <rect x="6" y="6" width="48" height="22" rx="3" fill="#0d1f14" />
+      <rect x="8" y="8" width="44" height="4" rx="1" fill="#b8f04a" opacity="0.7" />
+      <rect x="8" y="14" width="30" height="3" rx="1" fill="#b8f04a" opacity="0.4" />
+      <rect x="8" y="19" width="22" height="3" rx="1" fill="#b8f04a" opacity="0.4" />
+      <circle cx="10" cy="36" r="2" fill="#b8f04a" />
+      <circle cx="18" cy="36" r="2" fill="#d8ff7a" opacity="0.6" />
+      <circle cx="26" cy="36" r="2" fill="#2f6f3f" />
+      <line x1="55" y1="0" x2="62" y2="-12" stroke="#2f6f3f" strokeWidth="1.5" />
+      <circle cx="62" cy="-12" r="2" fill="#b8f04a" />
+    </g>
+  );
+}
+
 export default function SembradoraInteractiva({
+  tipo = "air-drill",
   seleccionadas = [],
   onToggle,
   hoverZone,
@@ -110,80 +224,11 @@ export default function SembradoraInteractiva({
 
         <line x1="0" y1="298" x2="640" y2="298" stroke="#0d1f14" strokeOpacity="0.15" strokeDasharray="2 6" />
 
-        {/* lanza */}
-        <path d="M50 230 L150 215" stroke="url(#frame2)" strokeWidth="6" strokeLinecap="round" />
-        <circle cx="50" cy="230" r="6" fill="#0d1f14" />
+        {/* cuerpo de la máquina según el tipo elegido en el paso 1 */}
+        {tipo === "tiro-de-punta" ? <TiroDePuntaBody /> : <AirDrillBody />}
 
-        {/* tolva */}
-        <g transform="translate(150 50)">
-          <rect x="0" y="40" width="220" height="150" rx="20" fill="url(#tank2)" />
-          <rect x="70" y="22" width="80" height="22" rx="10" fill="#1a3525" />
-          <rect x="92" y="6" width="36" height="22" rx="6" fill="#2f6f3f" />
-          <rect x="180" y="60" width="14" height="60" rx="3" fill="#b8f04a" opacity="0.85" />
-          {Array.from({ length: 6 }).map((_, i) => (
-            <circle key={i} cx={20 + i * 36} cy={50} r="2.5" fill="#b8f04a" opacity="0.5" />
-          ))}
-        </g>
-
-        {/* monitor / electrónica (caja sobre lanza) */}
-        <g transform="translate(420 60)">
-          <rect x="0" y="0" width="60" height="44" rx="6" fill="#143a1f" stroke="#2f6f3f" strokeWidth="2" />
-          <rect x="6" y="6" width="48" height="22" rx="3" fill="#0d1f14" />
-          {/* pantallita */}
-          <rect x="8" y="8" width="44" height="4" rx="1" fill="#b8f04a" opacity="0.7" />
-          <rect x="8" y="14" width="30" height="3" rx="1" fill="#b8f04a" opacity="0.4" />
-          <rect x="8" y="19" width="22" height="3" rx="1" fill="#b8f04a" opacity="0.4" />
-          {/* leds */}
-          <circle cx="10" cy="36" r="2" fill="#b8f04a" />
-          <circle cx="18" cy="36" r="2" fill="#d8ff7a" opacity="0.6" />
-          <circle cx="26" cy="36" r="2" fill="#2f6f3f" />
-          {/* antena */}
-          <line x1="55" y1="0" x2="62" y2="-12" stroke="#2f6f3f" strokeWidth="1.5" />
-          <circle cx="62" cy="-12" r="2" fill="#b8f04a" />
-        </g>
-
-        {/* mangueras */}
-        <g stroke="#143a1f" strokeWidth="3" fill="none" opacity="0.75">
-          <path d="M 260 215 C 240 240, 220 245, 200 240" />
-          <path d="M 280 215 C 280 240, 270 250, 260 252" />
-          <path d="M 300 215 C 310 240, 320 248, 330 250" />
-          <path d="M 320 215 C 340 240, 360 250, 380 252" />
-          <path d="M 340 215 C 360 240, 380 248, 400 240" />
-        </g>
-
-        {/* chasis */}
-        <rect x="120" y="225" width="430" height="14" rx="4" fill="url(#frame2)" />
-
-        {/* cuerpos surcadores */}
-        {Array.from({ length: 7 }).map((_, i) => {
-          const x = 140 + i * 58;
-          return (
-            <g key={i} transform={`translate(${x} 240)`}>
-              <rect x="-3" y="0" width="6" height="22" fill="#1a3525" />
-              <circle cx="0" cy="32" r="12" fill="#0d1f14" />
-              <circle cx="0" cy="32" r="6" fill="#2f6f3f" />
-              <rect x="-10" y="44" width="20" height="6" rx="1" fill="#143a1f" />
-            </g>
-          );
-        })}
-
-        {/* rueda izquierda */}
-        <g transform="translate(180 280)">
-          <circle r="38" fill="url(#wheel2)" />
-          <circle r="24" fill="#0d1f14" stroke="#2f6f3f" strokeWidth="3" />
-          {Array.from({ length: 8 }).map((_, i) => (
-            <line key={i} x1="0" y1="-22" x2="0" y2="22" stroke="#2f6f3f" strokeWidth="2" transform={`rotate(${i * 22.5})`} />
-          ))}
-        </g>
-
-        {/* rueda derecha (tren trasero) */}
-        <g transform="translate(500 280)">
-          <circle r="38" fill="url(#wheel2)" />
-          <circle r="24" fill="#0d1f14" stroke="#2f6f3f" strokeWidth="3" />
-          {Array.from({ length: 8 }).map((_, i) => (
-            <line key={i} x1="0" y1="-22" x2="0" y2="22" stroke="#2f6f3f" strokeWidth="2" transform={`rotate(${i * 22.5})`} />
-          ))}
-        </g>
+        {/* monitor / electrónica (común a ambas) */}
+        <MonitorBox />
 
         {/* halos de zonas activas */}
         {ZONAS.map((z) => {

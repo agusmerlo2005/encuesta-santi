@@ -1,84 +1,125 @@
 import { m } from "framer-motion";
 import { REGIONS } from "../data/regions";
 
+// Paths aproximados de las 5 regiones — juntos arman la silueta de Argentina.
 const REGION_PATHS = {
-  noa: "M 78 24 L 122 22 L 128 50 L 130 88 L 108 92 L 86 90 L 78 64 Z",
-  nea: "M 122 22 L 168 28 L 178 56 L 174 90 L 156 96 L 130 88 L 128 50 Z",
-  cuyo: "M 78 90 L 108 92 L 112 142 L 102 178 L 84 184 L 72 150 L 74 110 Z",
-  pampa: "M 108 92 L 156 96 L 174 90 L 178 132 L 174 168 L 156 196 L 130 206 L 112 178 L 112 142 Z",
+  noa: "M95,30 L150,42 L150,200 L60,172 L64,118 L78,60 Z",
+  nea: "M150,42 L176,55 L235,90 L246,122 L212,143 L205,178 L150,200 Z",
+  centro:
+    "M122,188 L150,200 L205,178 L235,215 L245,252 L225,286 L160,292 L118,290 Z",
+  cuyo: "M60,172 L122,188 L118,290 L72,288 L58,232 Z",
   patagonia:
-    "M 84 184 L 112 178 L 130 206 L 156 196 L 152 232 L 140 268 L 124 304 L 110 336 L 96 364 L 90 388 L 78 412 L 70 408 L 66 380 L 62 348 L 60 308 L 64 268 L 70 228 Z",
+    "M72,288 L118,290 L160,292 L225,286 L205,306 L200,336 L188,372 L172,408 L150,440 L132,458 L118,430 L102,382 L90,335 L80,300 Z",
 };
 
-const FILLS = {
-  base: "rgba(13,31,20,0.06)",
-  stroke: "rgba(13,31,20,0.25)",
-  hover: "rgba(47,111,63,0.35)",
-  active: "var(--color-leaf)",
+// Cada región conserva su color propio (como en la infografía de referencia).
+const REGION_COLORS = {
+  centro: { base: "#8aa86a", active: "#5f8a45", pin: "#2f6f3f" },
+  noa: { base: "#bcbf86", active: "#9aa055", pin: "#6f7d3a" },
+  nea: { base: "#c7d6a3", active: "#9cc06a", pin: "#5a8f4a" },
+  cuyo: { base: "#d8c79a", active: "#c2a868", pin: "#9a7b3f" },
+  patagonia: { base: "#9aabbb", active: "#6f879b", pin: "#46586b" },
 };
 
-const LABEL_POS = {
-  noa: { x: 100, y: 60 },
-  nea: { x: 150, y: 62 },
-  cuyo: { x: 90, y: 140 },
-  pampa: { x: 145, y: 148 },
-  patagonia: { x: 100, y: 280 },
+// Posición del pin (la etiqueta va debajo).
+const PIN_POS = {
+  centro: { x: 168, y: 232 },
+  noa: { x: 104, y: 96 },
+  nea: { x: 188, y: 110 },
+  cuyo: { x: 90, y: 232 },
+  patagonia: { x: 122, y: 358 },
 };
+
+// Etiqueta (algunas en dos líneas).
+const LABELS = {
+  centro: ["REGIÓN", "CENTRO"],
+  noa: ["NOA"],
+  nea: ["NEA"],
+  cuyo: ["CUYO"],
+  patagonia: ["PATAGONIA"],
+};
+
+function Pin({ x, y, color, active }) {
+  return (
+    <g transform={`translate(${x} ${y})`} className="pointer-events-none">
+      <path
+        d="M0,0 C-6.5,-15 -7,-23 0,-23 C7,-23 6.5,-15 0,0 Z"
+        fill={color}
+        style={{ filter: active ? "drop-shadow(0 2px 4px rgba(0,0,0,0.35))" : "none" }}
+      />
+      <circle cx="0" cy="-15.5" r="3.4" fill="#fff" />
+    </g>
+  );
+}
 
 export default function ArgentinaMap({ activeRegionId, onSelect }) {
   return (
     <svg
-      viewBox="40 0 160 440"
-      className="w-full h-full max-h-[420px] mx-auto"
+      viewBox="40 10 220 480"
+      className="w-full h-full max-h-[440px] mx-auto"
       xmlns="http://www.w3.org/2000/svg"
     >
-      <defs>
-        <filter id="glow" x="-30%" y="-30%" width="160%" height="160%">
-          <feGaussianBlur stdDeviation="6" result="blur" />
-          <feMerge>
-            <feMergeNode in="blur" />
-            <feMergeNode in="SourceGraphic" />
-          </feMerge>
-        </filter>
-      </defs>
-
       {/* Tierra del Fuego suelta */}
       <path
-        d="M 96 418 L 116 422 L 122 432 L 110 436 L 96 432 Z"
-        fill={FILLS.base}
-        stroke={FILLS.stroke}
-        strokeWidth="1"
+        d="M138,458 L154,462 L160,472 L146,476 L132,468 Z"
+        fill={REGION_COLORS.patagonia.base}
+        stroke="rgba(255,255,255,0.6)"
+        strokeWidth="1.2"
+        opacity={activeRegionId === "patagonia" ? 1 : 0.85}
       />
 
       {REGIONS.map((r) => {
         const isActive = activeRegionId === r.id;
+        const c = REGION_COLORS[r.id];
         return (
           <g key={r.id} style={{ cursor: "pointer" }} onClick={() => onSelect(r)}>
             <m.path
               d={REGION_PATHS[r.id]}
               initial={false}
               animate={{
-                fill: isActive ? FILLS.active : FILLS.base,
-                filter: isActive ? "url(#glow)" : "none",
+                fill: isActive ? c.active : c.base,
+                opacity: !activeRegionId || isActive ? 1 : 0.6,
               }}
-              whileHover={{ fill: FILLS.hover }}
+              whileHover={{ fill: c.active, opacity: 1 }}
               transition={{ duration: 0.22 }}
-              stroke={FILLS.stroke}
-              strokeWidth="1.2"
+              stroke="#fff"
+              strokeWidth="1.6"
+              strokeLinejoin="round"
             />
+          </g>
+        );
+      })}
+
+      {/* Pins + etiquetas (encima de todas las regiones) */}
+      {REGIONS.map((r) => {
+        const isActive = activeRegionId === r.id;
+        const c = REGION_COLORS[r.id];
+        const p = PIN_POS[r.id];
+        const lines = LABELS[r.id];
+        return (
+          <g
+            key={`${r.id}-label`}
+            style={{ cursor: "pointer" }}
+            onClick={() => onSelect(r)}
+          >
+            <Pin x={p.x} y={p.y} color={c.pin} active={isActive} />
             <text
-              x={LABEL_POS[r.id].x}
-              y={LABEL_POS[r.id].y}
+              x={p.x}
+              y={p.y + 14}
               textAnchor="middle"
               className="pointer-events-none select-none"
               style={{
                 fontSize: 11,
-                fontWeight: 700,
-                letterSpacing: 0.5,
-                fill: isActive ? "var(--color-cream)" : "rgba(13,31,20,0.6)",
+                fontWeight: 800,
+                letterSpacing: 0.4,
+                fill: "rgba(13,31,20,0.82)",
               }}
             >
-              {r.nombre.toUpperCase()}
+              {lines.map((ln, i) => (
+                <tspan key={ln} x={p.x} dy={i === 0 ? 0 : 12}>
+                  {ln}
+                </tspan>
+              ))}
             </text>
           </g>
         );

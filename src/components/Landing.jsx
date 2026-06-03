@@ -12,7 +12,7 @@ import {
 import SembradoraSVG from "./SembradoraSVG";
 import { useSurvey } from "../context/SurveyContext";
 
-const ROTATE_WORDS = ["FERTILIZACIÓN", "SIEMBRA", "PRODUCCIÓN", "EFICIENCIA"];
+const ROTATE_WORDS = ["FERTILIZACIÓN", "PRODUCCIÓN", "EFICIENCIA"];
 
 const STATS = [
   { icon: Users, title: "EXPERIENCIA REAL", body: "Tu opinión genera cambios reales." },
@@ -193,7 +193,7 @@ export default function Landing() {
               </span>
             </button>
             <div className="text-[11px] sm:text-xs text-[var(--color-ink)]/60">
-              <span className="font-semibold text-[var(--color-ink)]">5 pasos</span> · respuestas anónimas · sin datos personales
+              <span className="font-semibold text-[var(--color-ink)]">3 pasos</span> · respuestas anónimas · sin datos personales
             </div>
           </m.div>
 
@@ -262,20 +262,6 @@ export default function Landing() {
                   </span>
                 </div>
               ))}
-            </div>
-          </m.div>
-
-          {/* badge flotante */}
-          <m.div
-            initial={{ opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.95 }}
-            className="absolute -bottom-5 -left-2 sm:-left-4 card px-3 sm:px-4 py-2.5 sm:py-3 flex items-center gap-3"
-          >
-            <div className="w-9 h-9 rounded-full bg-[var(--color-leaf-2)] text-[var(--color-lime)] grid place-items-center text-xs font-bold font-mono-num">68%</div>
-            <div className="text-[11px] sm:text-xs leading-tight">
-              <div className="font-semibold">usa fertilización líquida</div>
-              <div className="text-[var(--color-ink)]/50">según relevamiento previo</div>
             </div>
           </m.div>
         </m.div>

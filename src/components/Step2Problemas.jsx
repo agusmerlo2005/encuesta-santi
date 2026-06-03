@@ -1,29 +1,60 @@
 import { AnimatePresence, m } from "framer-motion";
 import { useState } from "react";
 import {
-  AlertTriangle,
-  BellOff,
   Check,
-  EyeOff,
   Hand,
   MousePointerClick,
   Sparkles,
-  Wrench,
   X,
 } from "lucide-react";
 import SembradoraInteractiva, { ZONAS } from "./SembradoraInteractiva";
 import SurveyShell from "./SurveyShell";
 import { useSurvey } from "../context/SurveyContext";
 
-const TIPOS_PROBLEMA = [
-  { id: "se-tapa", label: "Se tapa", icon: AlertTriangle, tone: "amber" },
-  { id: "se-rompe", label: "Se rompe", icon: Wrench, tone: "red" },
-  { id: "no-tira-alerta", label: "No tira alerta", icon: BellOff, tone: "blue" },
-  { id: "falta-monitoreo", label: "Falta monitoreo", icon: EyeOff, tone: "violet" },
-];
+const OTRO = "Otro";
+
+// Problemas posibles por zona (los últimos siempre "Otro" con texto libre).
+const PROBLEMAS_POR_ZONA = {
+  tolva: [
+    "Difícil limpieza",
+    "Derrames",
+    "Difícil carga",
+    "Poca capacidad",
+    "Contaminación del producto",
+    "No permite ver el nivel",
+    OTRO,
+  ],
+  mangueras: [
+    "Se tapa",
+    "Pierde producto",
+    "Se pincha o rompe",
+    "Difícil detección de fallas",
+    "Desgaste frecuente",
+    "Difícil mantenimiento",
+    OTRO,
+  ],
+  cuerpos: [
+    "Aplicación desuniforme",
+    "Se tapa",
+    "Difícil regulación",
+    "Desgaste de componentes",
+    "No detecta fallas",
+    "Difícil acceso para mantenimiento",
+    OTRO,
+  ],
+  monitoreo: [
+    "Información confusa",
+    "Difícil de usar",
+    "No detecta las fallas",
+    "Alertas insuficientes",
+    "Falta información en tiempo real",
+    "Difícil interpretación de datos",
+    OTRO,
+  ],
+};
 
 export default function Step2Problemas() {
-  const { problemas, set, next } = useSurvey();
+  const { problemas, problemasOtro, sembradora, set, next } = useSurvey();
   const [hoverZone, setHoverZone] = useState(null);
 
   const zonasSeleccionadas = Object.keys(problemas);
@@ -47,11 +78,15 @@ export default function Step2Problemas() {
     }
   }
 
-  function toggleProblema(zonaId, tipoId) {
+  function toggleProblema(zonaId, label) {
     const current = problemas[zonaId] ?? [];
-    const exists = current.includes(tipoId);
-    const nextList = exists ? current.filter((t) => t !== tipoId) : [...current, tipoId];
+    const exists = current.includes(label);
+    const nextList = exists ? current.filter((t) => t !== label) : [...current, label];
     set({ problemas: { ...problemas, [zonaId]: nextList } });
+  }
+
+  function setOtroTexto(zonaId, texto) {
+    set({ problemasOtro: { ...problemasOtro, [zonaId]: texto } });
   }
 
   return (
@@ -80,6 +115,7 @@ export default function Step2Problemas() {
 
           <div className="relative">
             <SembradoraInteractiva
+              tipo={sembradora}
               seleccionadas={zonasSeleccionadas}
               onToggle={toggleZona}
               hoverZone={hoverZone}
@@ -182,6 +218,8 @@ export default function Step2Problemas() {
                 const zona = ZONAS.find((z) => z.id === zonaId);
                 if (!zona) return null;
                 const tipos = problemas[zonaId] ?? [];
+                const opciones = PROBLEMAS_POR_ZONA[zonaId] ?? [];
+                const otroSelected = tipos.includes(OTRO);
                 return (
                   <m.div
                     key={zonaId}
@@ -206,50 +244,54 @@ export default function Step2Problemas() {
                           ? "bg-[var(--color-leaf)] text-[var(--color-cream)]"
                           : "bg-[var(--color-bg-2)] text-[var(--color-ink)]/55"
                       }`}>
-                        {tipos.length}/{TIPOS_PROBLEMA.length}
+                        {tipos.length}/{opciones.length}
                       </span>
                     </div>
 
-                    <div className="grid grid-cols-2 gap-2">
-                      {TIPOS_PROBLEMA.map((t) => {
-                        const Icon = t.icon;
-                        const selected = tipos.includes(t.id);
+                    <div className="flex flex-wrap gap-2">
+                      {opciones.map((label) => {
+                        const selected = tipos.includes(label);
                         return (
                           <m.button
-                            key={t.id}
+                            key={label}
                             whileTap={{ scale: 0.96 }}
-                            onClick={() => toggleProblema(zonaId, t.id)}
-                            className={`relative text-left px-3 py-2.5 rounded-xl border transition-colors flex items-center gap-2.5 ${
+                            onClick={() => toggleProblema(zonaId, label)}
+                            className={`relative text-left text-sm font-medium pl-3 pr-3 py-2 rounded-full border transition-colors flex items-center gap-2 ${
                               selected
                                 ? "bg-[var(--color-leaf-3)] text-[var(--color-cream)] border-transparent"
                                 : "bg-white border-[var(--color-line)] hover:border-[var(--color-leaf)]/40"
                             }`}
                             aria-pressed={selected}
                           >
-                            <span
-                              className={`w-8 h-8 rounded-lg grid place-items-center shrink-0 ${
-                                selected
-                                  ? "bg-[var(--color-lime)] text-[var(--color-ink)]"
-                                  : "bg-[var(--color-bg-2)] text-[var(--color-leaf-2)]"
-                              }`}
-                            >
-                              <Icon className="w-4 h-4" />
-                            </span>
-                            <span className="text-sm font-semibold leading-tight">{t.label}</span>
                             {selected && (
-                              <m.span
-                                initial={{ scale: 0 }}
-                                animate={{ scale: 1 }}
-                                transition={{ type: "spring", stiffness: 300, damping: 18 }}
-                                className="absolute top-1.5 right-1.5 w-4 h-4 rounded-full bg-[var(--color-lime)] grid place-items-center"
-                              >
+                              <span className="w-4 h-4 rounded-full bg-[var(--color-lime)] grid place-items-center shrink-0">
                                 <Check className="w-2.5 h-2.5 text-[var(--color-ink)]" strokeWidth={3} />
-                              </m.span>
+                              </span>
                             )}
+                            {label}
                           </m.button>
                         );
                       })}
                     </div>
+
+                    <AnimatePresence initial={false}>
+                      {otroSelected && (
+                        <m.div
+                          initial={{ opacity: 0, height: 0 }}
+                          animate={{ opacity: 1, height: "auto" }}
+                          exit={{ opacity: 0, height: 0 }}
+                          className="overflow-hidden"
+                        >
+                          <input
+                            type="text"
+                            value={problemasOtro[zonaId] ?? ""}
+                            onChange={(e) => setOtroTexto(zonaId, e.target.value)}
+                            placeholder="Contanos cuál otro problema…"
+                            className="mt-3 w-full text-sm px-3 py-2 rounded-xl border border-[var(--color-line)] bg-white outline-none focus:border-[var(--color-leaf)]/60"
+                          />
+                        </m.div>
+                      )}
+                    </AnimatePresence>
                   </m.div>
                 );
               })}

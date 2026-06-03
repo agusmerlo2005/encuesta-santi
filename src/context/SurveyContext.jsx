@@ -12,8 +12,15 @@ const INITIAL = {
   sembradora: null,       // "tiro-de-punta" | "air-drill"
   modoFertilizacion: null,// "en-sembradora" | "al-voleo" | "presiembra" | "servicio-contratado" | "combinado"
   // Step 2 - INTERACCIÓN: en qué zona de la máquina hay problemas y de qué tipo.
-  // Forma: { [zonaId]: ["se-tapa", "se-rompe", ...] }
+  // Forma: { [zonaId]: ["Se tapa", "Derrames", ...] }
   problemas: {},
+  // Texto libre cuando se elige "Otro" en una zona. Forma: { [zonaId]: "texto" }
+  problemasOtro: {},
+  // Step 3 - SOLUCIONES: qué ayudaría a resolver los problemas (máx. 3).
+  // Forma: ["zonaId::Etiqueta", ...]
+  soluciones: [],
+  // Comentario libre final (máx. 120).
+  comentario: "",
 };
 
 export function SurveyProvider({ children }) {

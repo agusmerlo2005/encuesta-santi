@@ -3020,3 +3020,38 @@ SESIÓN 2026-06-02 · PASO 2 INTERACCIÓN + AUDITORÍA VISUAL COMPLETA
 
 ❯ bien, guardemos lo que hicimos hoy en encuestasanti.txt
 
+
+─── PROLIJIDAD MOBILE — hotspots Step 2 ───────────────────────────────────────
+
+❯ me parece que los simbolos en la parte 2 estan muy juntos, osea los simbolos
+  más, hagamoslo mas prolijo a la visual de los telefonos ACORDATE QUE TIENE
+  QUE SER ADAPTABLE A TODOS LOS DISPOSITIVOS
+
+● Verifiqué distancias en mobile (viewport 360 → SVG ~312×175 px) con la
+  posición previa de los hotspots:
+    · tolva ↔ mangueras: 60 px (gap entre círculos = 24 px) — APRETADO
+    · monitor ↔ dosificador: 56 px (gap = 20 px) — APRETADO
+  Los círculos casi se tocaban en pantallas chicas.
+
+● Reposicioné las 6 zonas para garantizar ≥ 63 px de separación en mobile:
+    · tolva       (28, 38)
+    · monitor     (75, 22)
+    · dosificador (60, 55)   — bajado y movido al centro-derecha
+    · mangueras   (28, 74)   — bajado un poco más
+    · cuerpos     (50, 90)
+    · tren-trasero (82, 78)
+
+● Tamaños responsive más finos para los hotspots:
+    · Botón: w-8 h-8 → sm:w-10 h-10 → lg:w-11 h-11 (32 / 40 / 44 px)
+    · Símbolo +: text-base → sm:text-lg + font-black (más afirmado)
+    · Check al activar: w-3.5 → sm:w-4
+
+● Resultado: en mobile, gap mínimo entre círculos = 31 px (antes era 20).
+  En desktop los hotspots crecen a 44 px sin perder el balance del + adentro.
+
+═══════════════════════════════════════════════════════════════════════════════
+FIN DE SESIÓN — 2026-06-02
+Estado del proyecto: Landing ✓, Step1 Perfil ✓, Step2 Interacción ✓ (5/5 steps
+totales). Próximos pasos pendientes: Step3, Step4, Step5 (Santi debe pasar la
+info de las páginas siguientes).
+═══════════════════════════════════════════════════════════════════════════════

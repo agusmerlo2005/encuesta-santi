@@ -3,16 +3,22 @@
 
 export const REGIONS = [
   {
+    id: "centro",
+    nombre: "Región Centro",
+    detalle: "Núcleo agrícola",
+    provincias: ["Córdoba", "Santa Fe", "Entre Ríos", "La Pampa", "Buenos Aires"],
+  },
+  {
     id: "noa",
     nombre: "NOA",
     detalle: "Noroeste",
-    provincias: ["Jujuy", "Salta", "Tucumán", "Catamarca", "Santiago del Estero", "La Rioja"],
+    provincias: ["Salta", "Jujuy", "Tucumán", "Catamarca", "Santiago del Estero"],
   },
   {
     id: "nea",
     nombre: "NEA",
     detalle: "Noreste",
-    provincias: ["Formosa", "Chaco", "Misiones", "Corrientes"],
+    provincias: ["Chaco", "Formosa", "Corrientes", "Misiones"],
   },
   {
     id: "cuyo",
@@ -21,16 +27,10 @@ export const REGIONS = [
     provincias: ["Mendoza", "San Juan", "San Luis"],
   },
   {
-    id: "pampa",
-    nombre: "Pampa Húmeda",
-    detalle: "Núcleo agrícola",
-    provincias: ["Buenos Aires", "Córdoba", "Santa Fe", "La Pampa", "Entre Ríos"],
-  },
-  {
     id: "patagonia",
     nombre: "Patagonia",
     detalle: "Sur",
-    provincias: ["Neuquén", "Río Negro", "Chubut", "Santa Cruz", "Tierra del Fuego"],
+    provincias: ["Río Negro", "Neuquén", "Chubut", "Santa Cruz", "Tierra del Fuego"],
   },
 ];
 

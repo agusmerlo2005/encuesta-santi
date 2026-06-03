@@ -3,9 +3,9 @@ import { ArrowLeft, ArrowRight, Leaf } from "lucide-react";
 import ProgressBar from "./ProgressBar";
 import { useSurvey } from "../context/SurveyContext";
 
-const TOTAL_STEPS = 5;
+const TOTAL_STEPS = 3;
 
-export default function SurveyShell({ stepNumber, kicker, title, subtitle, canNext, onNext, children }) {
+export default function SurveyShell({ stepNumber, kicker, title, subtitle, canNext, onNext, nextLabel = "SIGUIENTE", children }) {
   const { prev, step } = useSurvey();
 
   return (
@@ -85,7 +85,7 @@ export default function SurveyShell({ stepNumber, kicker, title, subtitle, canNe
             {canNext ? "Listo — podés continuar" : "Completá las preguntas para avanzar"}
           </div>
           <button onClick={onNext} disabled={!canNext} className="btn-primary text-sm">
-            SIGUIENTE
+            {nextLabel}
             <span className="grid place-items-center w-6 h-6 rounded-full bg-[var(--color-lime)] text-[var(--color-ink)]">
               <ArrowRight className="w-3.5 h-3.5" />
             </span>
@@ -103,7 +103,7 @@ export default function SurveyShell({ stepNumber, kicker, title, subtitle, canNe
             {canNext ? "Listo — continuá" : "Faltan respuestas"}
           </div>
           <button onClick={onNext} disabled={!canNext} className="btn-primary text-xs">
-            SIGUIENTE
+            {nextLabel}
             <span className="grid place-items-center w-5 h-5 rounded-full bg-[var(--color-lime)] text-[var(--color-ink)]">
               <ArrowRight className="w-3 h-3" />
             </span>
